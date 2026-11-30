@@ -70,11 +70,14 @@ function Shot({
   alt,
   ratio,
   sizes,
+  priority = false,
 }: {
   src: string;
   alt: string;
   ratio: string;
   sizes: string;
+  /** First covers above the fold: fetch immediately instead of waiting for lazy load. */
+  priority?: boolean;
 }) {
   return (
     <a
@@ -88,6 +91,7 @@ function Shot({
         alt={alt}
         fill
         sizes={sizes}
+        priority={priority}
         className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
     </a>
@@ -140,6 +144,8 @@ function ProjectCase({ p, index }: { p: Project; index: number }) {
   // Live demos: external sites (http…) or static demos served from /public (e.g. /fakhfakh)
   const isLive = Boolean(p.demoUrl && (p.demoUrl.startsWith("http") || p.demoUrl.startsWith("/")));
 
+  // First two covers are usually near the fold when the user opens #projects.
+  const eagerCover = index < 2;
   const visual = !p.imageSrc ? null : isBeforeAfter ? (
     <BeforeAfter
       src={p.imageSrc}
@@ -147,6 +153,7 @@ function ProjectCase({ p, index }: { p: Project; index: number }) {
       beforeLabel={t.studio.before}
       afterLabel={t.studio.after}
       hint={t.studio.dragHint}
+      priority={eagerCover}
     />
   ) : (
     <TiltCard>
@@ -155,6 +162,7 @@ function ProjectCase({ p, index }: { p: Project; index: number }) {
         alt={p.imageAlt}
         ratio={wide ? "aspect-[4/3] sm:aspect-[16/9]" : flipped ? "aspect-[4/3]" : "aspect-[5/4]"}
         sizes={wide ? "(min-width: 1024px) 1100px, 100vw" : "(min-width: 1024px) 640px, 100vw"}
+        priority={eagerCover}
       />
     </TiltCard>
   );

@@ -15,7 +15,8 @@ export function FadeIn({
   className = "",
   delay = 0,
   y = 14,
-  blur = 0,
+  // Kept for call-site compatibility; blur hid content behind JS hydration.
+  blur: _blur = 0,
 }: {
   children: ReactNode;
   className?: string;
@@ -27,13 +28,15 @@ export function FadeIn({
   if (r) {
     return <div className={className}>{children}</div>;
   }
+  // Transform only: opacity stays 1 so SSR HTML paints immediately. Hiding with
+  // opacity:0 made the Projects section look empty until Framer hydrated.
   return (
     <motion.div
-      className={`js-reveal ${className}`}
-      initial={{ opacity: 0, y, filter: blur ? `blur(${blur}px)` : "blur(0px)" }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+      initial={{ y }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px", amount: 0.05 }}
+      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -81,13 +84,12 @@ export function StaggerItem({
   }
   return (
     <motion.div
-      className={`js-reveal ${className}`}
+      className={className}
       variants={{
-        hidden: { opacity: 0, y },
+        hidden: { y },
         show: {
-          opacity: 1,
           y: 0,
-          transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
+          transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
         },
       }}
     >
