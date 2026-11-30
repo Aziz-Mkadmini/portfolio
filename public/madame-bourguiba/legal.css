@@ -1,0 +1,24 @@
+/* Madame Bourguiba — style des pages légales */
+:root{--ink:#3A2620;--dark:#2B1813;--muted:#8A6F66;--line:#EADBD3;--rose:#B88068;--rose-d:#9C6650}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.65 Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 60% at 50% -10%,#FBEFE8 0%,transparent 60%),#F5E9E2;min-height:100vh}
+a{color:var(--rose-d)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid var(--line);background:rgba(255,251,248,.85)}
+.brand{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#A56E58}
+.brand .l1{font:600 8.5px/1 Inter,sans-serif;letter-spacing:.6em;margin-right:-.6em;text-transform:uppercase;color:var(--ink);opacity:.75}
+.brand .l2{font:500 27px/.95 "Cormorant Garamond",Georgia,serif;letter-spacing:.03em;margin-top:4px}
+.back{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:2px;font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;color:var(--rose-d);box-shadow:inset 0 0 0 1px rgba(184,128,104,.55)}
+.back:hover{background:#FFF4EF}
+main{max-width:760px;margin:0 auto;padding:46px 28px 80px}
+h1{font:500 46px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--dark)}
+.maj{font-size:12.5px;color:var(--muted);margin-top:8px}
+h2{font:500 26px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--dark);margin:34px 0 8px;padding-top:22px;border-top:1px solid var(--line)}
+p,li{margin-top:8px}
+ul{padding-left:20px}
+.todo{background:#FBEBD2;color:#8A5A14;padding:0 5px;border-radius:2px;font-weight:600;font-size:.94em}
+.box{margin-top:22px;padding:14px 16px;background:#FFFBF8;border:1px solid var(--line);border-left:3px solid var(--rose);border-radius:2px;font-size:13.5px}
+footer{max-width:760px;margin:0 auto;padding:0 28px 40px;font-size:12.5px;color:var(--muted)}
+footer a{margin-right:14px}
+@media (max-width:640px){.top{padding:14px 18px}main{padding:30px 20px 60px}h1{font-size:36px}}

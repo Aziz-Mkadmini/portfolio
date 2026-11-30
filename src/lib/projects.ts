@@ -159,6 +159,37 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "madame-bourguiba",
+    pillars: ["fullstack"],
+    name: "Madame Bourguiba — Brand Proposal",
+    type: "Bridal & outiya rental site (concept)",
+    icon: "sparkles",
+    summary:
+      "A proposal for a Tunis bridal-rental house: the client browses the rail, books her date and asks for a fitting.",
+    problem: "Dresses are chosen in Instagram messages and dates are written down by hand.",
+    impact: "The client finds her dress, holds a date and sends a complete request the shop can confirm.",
+    solution:
+      "Interactive rail, dress sheet with worn photos, rental calendar, fitting request, WhatsApp, and a shop desk. Demo mode until a database is connected.",
+    stack: ["HTML / CSS / JavaScript", "Supabase", "WhatsApp", "Brand identity", "UX / UI design"],
+    highlights: [
+      "Interactive rail: each dress turns from profile to front, with bridal and outiya filters",
+      "Dress sheet: worn photos, size, date, accessories and a request ready to send",
+      "Shop desk: incoming requests, a month calendar and the option to block a dress",
+    ],
+    outcomes: [
+      "Live concept: try it at /madame-bourguiba",
+      "A proposal the brand can click through: the shop window, the booking and the back office",
+    ],
+    demoUrl: "/madame-bourguiba",
+    imageSrc: "/redesigns/madame-bourguiba-cover.jpg",
+    imageAlt: "Madame Bourguiba proposal: the dress rail in the boutique, with Mariage and Outiya filters",
+    images: [
+      { src: "/redesigns/madame-bourguiba-1.jpg", alt: "A dress sheet with worn photos, rental date and fitting request" },
+      { src: "/redesigns/madame-bourguiba-2.jpg", alt: "Shop desk: requests to confirm and the month calendar" },
+      { src: "/redesigns/madame-bourguiba-3.jpg", alt: "Outiya dresses on the rail, turned to face the visitor" },
+    ],
+  },
+  {
     slug: "velorix-moto",
     pillars: ["fullstack"],
     name: "VÉLORIX — Luxury Motorcycle Site",

@@ -65,6 +65,26 @@ const velorixHeaders = bifHeaders.map((h) =>
   h.key === "Content-Security-Policy" ? { ...h, value: velorixCsp } : h,
 );
 
+// Madame Bourguiba (public/madame-bourguiba) is a bridal-rental proposal: Google Fonts,
+// the shop scene via images.higgs.ai, Supabase client from jsDelivr (demo mode until keys
+// are set), and a Google Maps embed in the contact panel.
+const bourguibaCsp = [
+  "default-src 'self'",
+  "img-src 'self' data: blob: https://images.higgs.ai https://d8j0ntlcm91z4.cloudfront.net",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+  "connect-src 'self' https://*.supabase.co",
+  "frame-src https://www.google.com https://maps.google.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
+const bourguibaHeaders = bifHeaders.map((h) =>
+  h.key === "Content-Security-Policy" ? { ...h, value: bourguibaCsp } : h,
+);
+
 const galleryHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -84,13 +104,15 @@ const nextConfig: NextConfig = {
     ],
   },
   // /fakhfakh and /artiste -> each gallery's static index.html
-  // /bif and /velorix -> the site's home page (a redirect, so relative links between pages keep working)
+  // /bif, /velorix and /madame-bourguiba -> each site's home page (a redirect, so relative links between pages keep working)
   async redirects() {
     return [
       { source: "/bif", destination: "/bif/index.html", permanent: false },
       { source: "/bif/", destination: "/bif/index.html", permanent: false },
       { source: "/velorix", destination: "/velorix/index.html", permanent: false },
       { source: "/velorix/", destination: "/velorix/index.html", permanent: false },
+      { source: "/madame-bourguiba", destination: "/madame-bourguiba/index.html", permanent: false },
+      { source: "/madame-bourguiba/", destination: "/madame-bourguiba/index.html", permanent: false },
     ];
   },
   async rewrites() {
@@ -102,8 +124,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // everything except the two galleries and the BIF and VÉLORIX concepts
-        source: "/((?!fakhfakh|artiste|bif/|velorix/).*)",
+        // everything except the two galleries and the BIF, VÉLORIX and Madame Bourguiba concepts
+        source: "/((?!fakhfakh|artiste|bif/|velorix/|madame-bourguiba/).*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
@@ -121,6 +143,7 @@ const nextConfig: NextConfig = {
       ]),
       { source: "/bif/:path*", headers: bifHeaders },
       { source: "/velorix/:path*", headers: velorixHeaders },
+      { source: "/madame-bourguiba/:path*", headers: bourguibaHeaders },
     ];
   },
 };

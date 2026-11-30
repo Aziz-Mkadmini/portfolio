@@ -869,6 +869,27 @@ const en: Dict = {
         "One place to show the range, guide the choice and receive complete orders",
       ],
     },
+    "madame-bourguiba": {
+      type: "Bridal & outiya rental site (concept)",
+      proof: ["Brand proposal", "Online booking"],
+      summary:
+        "A proposal for Madame Bourguiba, a bridal-rental house in Mégrine: the client browses the rail of wedding dresses and outiya, books her date and asks for a fitting, without a back-and-forth in messages.",
+      problem:
+        "Choosing happens on Instagram and dates are written down by hand. The client never sees the dress at full size, and the shop cannot tell at a glance whether that day is already taken.",
+      impact:
+        "The client finds her dress, holds a date and sends a complete request. The shop receives it ready to confirm and sees each dress on a calendar.",
+      solution:
+        "Interactive rail of the real dresses, with Mariage and Outiya filters; a sheet with worn photos, size, date and accessories; a fitting appointment; WhatsApp handoff; and a shop desk to confirm, cancel or block a dress. Until a database is connected, the site runs as a demonstration: requests stay in the browser.",
+      highlights: [
+        "Interactive rail: each dress turns from profile to front, with bridal and outiya filters",
+        "Dress sheet: worn photos, size, date, accessories and a request ready to send",
+        "Shop desk: incoming requests, a month calendar and the option to block a dress",
+      ],
+      outcomes: [
+        "Live concept: try it at /madame-bourguiba",
+        "A proposal the brand can click through: the shop window, the booking and the back office",
+      ],
+    },
     "velorix-moto": {
       type: "Cinematic Luxury Motorcycle Website (concept)",
       proof: ["Live concept", "Scroll-scrubbed film"],
@@ -1632,6 +1653,27 @@ const fr: Dict = {
       outcomes: [
         "Concept en ligne : à essayer sur /bif",
         "Un seul endroit pour montrer la gamme, guider le choix et recevoir des commandes complètes",
+      ],
+    },
+    "madame-bourguiba": {
+      type: "Site de location de robes de mariée et d'outiya (concept)",
+      proof: ["Proposition de marque", "Réservation en ligne"],
+      summary:
+        "Une proposition pour Madame Bourguiba, maison de location à Mégrine : la cliente parcourt le portant de robes de mariée et d'outiya, réserve son jour et demande un essayage, sans échange de messages.",
+      problem:
+        "Le choix se fait sur Instagram et les dates se notent à la main. La cliente ne voit pas la robe en grand, et la boutique ne sait pas d'un coup d'œil si le jour est déjà pris.",
+      impact:
+        "La cliente trouve sa robe, bloque une date et envoie une demande complète. La boutique la reçoit prête à confirmer et voit chaque robe sur un calendrier.",
+      solution:
+        "Portant interactif avec les vraies robes, filtres Mariage et Outiya ; fiche avec photos portées, taille, date et accessoires ; rendez-vous d'essayage ; envoi sur WhatsApp ; et un espace boutique pour confirmer, annuler ou bloquer une robe. Tant que la base n'est pas branchée, le site tourne en démonstration : les demandes restent dans le navigateur.",
+      highlights: [
+        "Portant interactif : chaque robe passe du profil à la face, filtres Mariage et Outiya",
+        "Fiche robe : photos portées, taille, date, accessoires et une demande prête à envoyer",
+        "Espace boutique : demandes à traiter, calendrier du mois et blocage d'une robe",
+      ],
+      outcomes: [
+        "Concept en ligne : à essayer sur /madame-bourguiba",
+        "Une proposition que la marque peut parcourir : la vitrine, la réservation et le suivi boutique",
       ],
     },
     "velorix-moto": {

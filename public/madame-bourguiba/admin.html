@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Madame Bourguiba — Admin des réservations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500&display=swap">
+<style>
+:root{--ink:#3A2620;--dark:#2B1813;--muted:#8A6F66;--line:#EADBD3;--rose:#B88068;--rose-d:#9C6650;--blush:#F2BDB6;
+  --bg:#F5E9E2;--card:#FFFBF8;--wait:#B9822E;--ok:#3F7D57;--off:#9A8A85;--block:#6E5A8C;
+  --grad:linear-gradient(135deg,#CB9A82 0%,#B88068 55%,#A56E58 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;
+  background:radial-gradient(120% 60% at 50% -10%,#FBEFE8 0%,transparent 60%),var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+code{font-size:.92em}
+
+/* ---------- en-tête ---------- */
+.top{display:flex;align-items:center;gap:18px;padding:14px 32px;background:rgba(255,251,248,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#A56E58}
+.brand .l1{font:600 8.5px/1 Inter,sans-serif;letter-spacing:.6em;margin-right:-.6em;text-transform:uppercase;color:var(--ink);opacity:.75}
+.brand .l2{font:500 27px/.95 "Cormorant Garamond",Georgia,serif;letter-spacing:.03em;margin-top:4px}
+.sep{width:1px;height:34px;background:var(--line)}
+.top .t{font:500 21px/1 "Cormorant Garamond",Georgia,serif;color:var(--dark);letter-spacing:.01em}
+.mode{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:2px;background:#F6E4DC;color:var(--rose-d)}
+.mode.live{background:#E3F0E7;color:var(--ok)}
+.top .sp{flex:1}
+
+/* ---------- boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:2px;
+  font:600 11.5px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;white-space:nowrap;
+  background:var(--grad);color:#FFF8F4;box-shadow:0 6px 14px -8px rgba(150,90,65,.6);transition:filter .2s,box-shadow .2s,background .2s}
+.btn:hover{filter:brightness(1.05)}
+.btn.line{background:transparent;color:var(--rose-d);box-shadow:inset 0 0 0 1px rgba(184,128,104,.55)}
+.btn.line:hover{background:#FFF4EF;box-shadow:inset 0 0 0 1px var(--rose)}
+.btn.sm{height:32px;padding:0 12px;font-size:10.5px;letter-spacing:.1em}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+main{max-width:1200px;margin:0 auto;padding:30px 32px 70px}
+.hello{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.hello h1{font:500 38px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--dark);letter-spacing:-.005em}
+.hello p{color:var(--muted);font-size:13px;margin-top:4px;text-transform:capitalize}
+
+/* ---------- connexion ---------- */
+.login{max-width:400px;margin:11vh auto 0;background:var(--card);border:1px solid var(--line);padding:38px 34px;border-radius:2px;box-shadow:0 30px 60px -40px rgba(110,62,46,.45)}
+.login h1{font:500 32px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--dark);margin-bottom:4px}
+.login p{color:var(--muted);font-size:13px;margin-bottom:16px}
+label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;margin:12px 0 5px;color:var(--ink)}
+input,select,textarea{width:100%;height:40px;padding:0 12px;border:1px solid #E2CBC1;background:#fff;border-radius:2px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(184,128,104,.15)}
+.err{color:#B4473C;font-size:12.5px;margin-top:10px;min-height:18px}
+
+/* ---------- chiffres ---------- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px}
+.tag.confirme{background:#E3F0E7;color:var(--ok)}.tag.annule{background:#EEE8E6;color:var(--off);text-decoration:line-through}
+.slotb{display:inline-block;margin-top:3px;font:600 12px/1 Inter,sans-serif;padding:4px 7px;border-radius:2px;background:#F6E4DC;color:var(--rose-d)}
+#alerts.on{background:#E3F0E7;color:var(--ok);box-shadow:inset 0 0 0 1px #A9CDB5}
+.bell{position:fixed;right:24px;top:84px;z-index:30;max-width:340px;background:var(--card);border:1px solid var(--line);border-left:3px solid #B88068;box-shadow:0 20px 40px -18px rgba(70,35,25,.45);padding:14px 16px;border-radius:2px;transform:translateX(120%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bell.show{transform:none}
+.bell b{display:block;font:500 19px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--dark)}
+.bell span{font-size:12.5px;color:var(--ink)}
+.stat{position:relative;background:var(--card);border:1px solid var(--line);padding:18px 20px 16px;border-radius:2px;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
+.stat.hot::before{background:var(--grad)}
+.stat b{display:block;font:500 40px/1 "Cormorant Garamond",Georgia,serif;color:var(--dark);font-variant-numeric:lining-nums tabular-nums}
+.stat.hot b{color:var(--rose-d)}
+.stat span{display:block;margin-top:6px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- cartes ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:2px;margin-bottom:24px;box-shadow:0 24px 50px -44px rgba(110,62,46,.5)}
+.card-h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.card-h h2{font:500 25px/1 "Cormorant Garamond",Georgia,serif;color:var(--dark);margin-right:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{height:32px;padding:0 13px;border-radius:2px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-d);
+  box-shadow:inset 0 0 0 1px rgba(184,128,104,.45);background:transparent;transition:background .2s}
+.tabs button:hover{background:#FFF4EF}
+.tabs button.on{background:var(--grad);color:#FFF8F4;box-shadow:none}
+.search{width:210px;height:32px}
+.icon-btn{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:2px;color:var(--rose-d);box-shadow:inset 0 0 0 1px rgba(184,128,104,.45)}
+.icon-btn:hover{background:#FFF4EF}
+.icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- liste ---------- */
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);text-align:left;padding:11px 20px;border-bottom:1px solid var(--line);background:#FCF5F1}
+td{padding:14px 20px;border-bottom:1px solid #F3E6DF;vertical-align:top;font-size:13px}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#FFF6F2}
+tr:last-child td{border-bottom:0}
+.dr{display:flex;align-items:center;gap:12px}
+.th{width:36px;height:48px;background:#F5E7E0;border-radius:2px;flex:none;background-size:contain;background-repeat:no-repeat;background-position:center}
+.nm{font-weight:600;color:var(--dark)}
+.sub{font-size:12px;color:var(--muted)}
+.dates .nm{text-transform:capitalize}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:4px 9px;border-radius:2px;white-space:nowrap}
+.tag.en_attente{background:#FBEBD2;color:var(--wait)}
+.tag.confirmee{background:#E3F0E7;color:var(--ok)}
+.tag.annulee{background:#EEE8E6;color:var(--off);text-decoration:line-through}
+.tag.bloquee{background:#ECE7F3;color:var(--block)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.wa{color:var(--ok);text-decoration:none;font-weight:600}
+.empty{padding:36px 20px;text-align:center;color:var(--muted);font-size:13px}
+.empty b{display:block;font:500 22px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--dark);margin-bottom:4px}
+.note{font-size:12px;color:var(--ink);max-width:240px;margin-top:4px;font-style:italic}
+
+/* ---------- planning ---------- */
+.plan{overflow-x:auto}
+.plan table{min-width:960px}
+.plan th,.plan td{padding:0;border:0;background:none}
+.plan .dname{position:sticky;left:0;z-index:1;background:var(--card);padding:0 16px 0 20px;height:36px;font-size:12.5px;font-weight:600;color:var(--dark);white-space:nowrap;border-right:1px solid var(--line);min-width:170px;text-align:left}
+.plan thead .dname{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.plan .day{font-size:10.5px;font-weight:600;text-align:center;color:var(--muted);padding:10px 0 8px;min-width:28px}
+.plan .day.we{color:var(--rose)}
+.plan .day.now{color:#FFF8F4}
+.plan .day.now span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:2px;background:var(--grad)}
+.plan tbody tr:nth-child(odd) td.c{background:#FDF8F5}
+.plan td.c{height:36px;border-left:1px solid #F4E9E3}
+.plan td.c.today{background:#FBEDE7!important}
+.plan td.c i{display:block;height:20px;margin:8px 0}
+.plan td.c i.en_attente{background:#EFC98F}.plan td.c i.confirmee{background:#86B696}.plan td.c i.bloquee{background:#AFA0C8}
+.plan td.c i.first{margin-left:3px;border-radius:2px 0 0 2px}.plan td.c i.last{margin-right:3px;border-radius:0 2px 2px 0}
+.plan-h{display:flex;align-items:center;gap:10px}
+.plan-h b{min-width:150px;text-align:center;text-transform:capitalize;font:500 20px/1 "Cormorant Garamond",Georgia,serif;color:var(--dark)}
+.legend{display:flex;gap:18px;font-size:11.5px;color:var(--muted);padding:12px 20px;border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px;vertical-align:-2px}
+
+/* ---------- ajout ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 16px;padding:8px 20px 22px}
+.grid .full{grid-column:1/-1;display:flex;align-items:center;gap:16px}
+.grid .full .err{margin:0;order:2}
+.grid .two{grid-column:span 2}
+.grid .all{grid-column:1/-1}
+.picked{font-weight:500;color:var(--rose-d);margin-left:6px;letter-spacing:0}
+.pick-g{display:flex;align-items:stretch;gap:10px;margin-bottom:10px}
+.pick-g h3{writing-mode:vertical-rl;transform:rotate(180deg);font:600 10px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  border-right:1px solid var(--line);padding-right:8px;text-align:center}
+.pick-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;scrollbar-color:#DCC3BA transparent}
+.pc{flex:none;width:112px;padding:8px 8px 9px;background:#fff;border-radius:2px;box-shadow:inset 0 0 0 1px #EAD7CE;text-align:center;
+  transition:box-shadow .2s,transform .2s,background .2s;position:relative}
+.pc:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--rose),0 10px 18px -14px rgba(110,62,46,.6)}
+.pc .im{display:block;height:118px;background:#FBF3EF center/contain no-repeat;border-radius:2px}
+.pc .n{display:block;margin-top:7px;font-size:11.5px;font-weight:600;color:var(--dark);line-height:1.25;min-height:29px}
+.pc .p{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.pc[aria-checked="true"]{background:#FFF6F1;box-shadow:inset 0 0 0 2px var(--rose),0 10px 20px -14px rgba(110,62,46,.7)}
+.pc[aria-checked="true"]::after{content:"✓";position:absolute;top:6px;right:6px;width:20px;height:20px;display:grid;place-items:center;
+  border-radius:2px;background:var(--grad);color:#FFF8F4;font-size:11px;font-weight:700}
+.pc:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);background:var(--dark);color:#FBF1EC;padding:11px 20px;border-radius:2px;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s,transform .25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media (max-width:820px){
+  .top{padding:12px 16px;gap:12px;flex-wrap:wrap}.top .t,.sep{display:none}
+  main{padding:20px 14px 50px}
+  .hello h1{font-size:30px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  #alerts span{display:none}
+  .grid{grid-template-columns:1fr 1fr}.grid .two{grid-column:1/-1}
+  .search{width:100%}
+  table.list thead{display:none}
+  table.list tr{display:block;padding:14px 16px;border-bottom:1px solid var(--line)}
+  table.list td{display:block;border:0;padding:3px 0}
+  .acts{justify-content:flex-start;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Madame Bourguiba"><span class="l1">Madame</span><span class="l2">Bourguiba</span></a>
+  <span class="sep"></span><span class="t">Espace boutique</span>
+  <span class="mode" id="mode"></span>
+  <span class="sp"></span>
+  <a class="btn line sm" href="index.html" target="_blank" rel="noopener">Voir le site
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12"/></svg></a>
+  <button class="btn line sm" id="alerts" type="button" title="Être prévenue des nouvelles demandes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7a4 4 0 0 1 8 0v4l1.2 1.5H2.8L4 11ZM6.5 14a1.6 1.6 0 0 0 3 0"/></svg><span>Activer les alertes</span></button>
+  <button class="btn sm" id="logout" hidden>Se déconnecter</button>
+</header>
+
+<section class="login" id="login" hidden>
+  <h1>Connexion</h1>
+  <p>Espace réservé à la boutique.</p>
+  <form id="loginForm">
+    <label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required>
+    <div class="err" id="loginErr"></div>
+    <button class="btn" style="width:100%;margin-top:6px" type="submit">Se connecter</button>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <div class="hello">
+    <div><h1>Réservations</h1><p id="today"></p></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat hot"><b id="sWait">0</b><span>Demandes à traiter</span></div>
+    <div class="stat"><b id="sWeek">0</b><span>Sorties cette semaine</span></div>
+    <div class="stat"><b id="sUp">0</b><span>Locations à venir</span></div>
+    <div class="stat"><b id="sMoney">0 DT</b><span>Confirmé à venir</span></div>
+    <div class="stat"><b id="sEss">0</b><span>Essayages à venir</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <h2>Demandes</h2>
+      <div class="tabs" id="tabs">
+        <button data-f="en_attente" class="on">À traiter</button>
+        <button data-f="avenir">À venir</button>
+        <button data-f="passees">Passées</button>
+        <button data-f="toutes">Toutes</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Nom, téléphone, robe…">
+      <button class="icon-btn" id="reload" title="Actualiser" aria-label="Actualiser"><svg viewBox="0 0 16 16"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg></button>
+    </div>
+    <table class="list">
+      <thead><tr><th>Dates</th><th>Robe</th><th>Cliente</th><th>Statut</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="none" hidden><b>Tout est à jour</b>Aucune réservation dans cette liste.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <h2>Essayages</h2>
+      <div class="tabs" id="eTabs">
+        <button data-f="en_attente" class="on">À traiter</button>
+        <button data-f="avenir">À venir</button>
+        <button data-f="tous">Tous</button>
+      </div>
+    </div>
+    <table class="list">
+      <thead><tr><th>Rendez-vous</th><th>Cliente</th><th>Robes à essayer</th><th>Statut</th><th></th></tr></thead>
+      <tbody id="eRows"></tbody>
+    </table>
+    <div class="empty" id="eNone" hidden><b>Aucun essayage</b>Rien dans cette liste.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <h2>Planning</h2>
+      <div class="plan-h"><button class="icon-btn" id="pPrev" aria-label="Mois précédent"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><b id="pMonth"></b><button class="icon-btn" id="pNext" aria-label="Mois suivant"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div>
+    </div>
+    <div class="plan"><table id="plan"></table></div>
+    <div class="legend"><span><i style="background:#EFC98F"></i>En attente</span><span><i style="background:#86B696"></i>Confirmée</span><span><i style="background:#AFA0C8"></i>Bloquée (indisponible)</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>Ajouter une réservation ou bloquer des dates</h2></div>
+    <form id="addForm" class="grid">
+      <div class="all"><label>Robe <span class="picked" id="aPicked"></span></label><input type="hidden" id="aDress"><div class="pick" id="aPick" role="radiogroup" aria-label="Choisir la robe"></div></div>
+      <div><label for="aStart">Du</label><input id="aStart" type="date" required></div>
+      <div><label for="aEnd">Au (inclus)</label><input id="aEnd" type="date" required></div>
+      <div class="two"><label for="aType">Type</label>
+        <select id="aType">
+          <option value="confirmee">Réservation confirmée (prise en boutique / par téléphone)</option>
+          <option value="bloquee">Indisponible (retouche, pressing, défilé…)</option>
+        </select></div>
+      <div><label for="aName">Cliente</label><input id="aName" type="text" maxlength="80" placeholder="Facultatif pour un blocage"></div>
+      <div><label for="aPhone">Téléphone</label><input id="aPhone" type="tel" maxlength="20"></div>
+      <div class="two"><label for="aSize">Taille</label><select id="aSize"><option value="">—</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></div>
+      <div class="two"><label for="aNote">Note</label><input id="aNote" type="text" maxlength="300"></div>
+      <div class="full"><div class="err" id="addErr"></div><button class="btn" type="submit">Ajouter</button></div>
+    </form>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<div class="bell" id="bell" role="status"><b></b><span></span></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="catalogue.js"></script>
+<script src="db.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const DB = window.PerleDB, DT = DB.date, ROBES = window.PERLE_ROBES || [];
+const CUR = (window.PERLE_CONFIG || {}).currency || 'DT';
+const robe = id => ROBES.find(r => r.id === id);
+const price = id => (robe(id) ? robe(id).d[1] : 0);
+const fmt = (s, o = { day: 'numeric', month: 'short' }) => DT.parse(s).toLocaleDateString('fr-FR', o);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LABEL = { en_attente: 'En attente', confirmee: 'Confirmée', annulee: 'Annulée', bloquee: 'Bloquée' };
+let all = [], filter = 'en_attente', planMonth = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+
+let toastT;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2400); }
+
+// numéro tunisien → lien WhatsApp
+function wa(phone) {
+  let d = String(phone || '').replace(/\D/g, '');
+  if (d.length === 8) d = '216' + d;
+  if (d.startsWith('00')) d = d.slice(2);
+  return d.length >= 10 ? `https://wa.me/${d}` : null;
+}
+
+// ---------- connexion ----------
+async function boot() {
+  $('#mode').textContent = DB.live ? 'En ligne' : 'Démo';
+  $('#mode').classList.toggle('live', DB.live);
+  $('#today').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const s = await DB.session();
+  if (s) showApp(); else { $('#login').hidden = false; $('#em').focus(); }
+}
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('#loginErr').textContent = '';
+  const r = await DB.signIn($('#em').value.trim(), $('#pw').value);
+  if (!r.ok) { $('#loginErr').textContent = r.error; return; }
+  $('#pw').value = ''; $('#login').hidden = true; showApp();
+});
+$('#logout').addEventListener('click', async () => { await DB.signOut(); location.reload(); });
+function showApp() {
+  $('#app').hidden = false; $('#logout').hidden = !DB.live;
+  buildPick();
+  $('#aStart').value = DT.today(); $('#aEnd').value = DT.addDays(DT.today(), ((window.PERLE_CONFIG || {}).rentalDays || 1) - 1);
+  load();
+}
+
+// ---------- données ----------
+let appts = [], eFilter = 'en_attente', known = null;
+async function load(silent) {
+  try { all = await DB.list(); appts = await DB.apptList(); }
+  catch (err) { if (!silent) toast('Chargement impossible : ' + err.message); return; }
+  checkNew();
+  paint();
+}
+$('#reload').addEventListener('click', load);
+
+function paint() { paintStats(); paintList(); paintAppts(); paintPlan(); }
+
+function paintStats() {
+  const t = DT.today(), wk = DT.addDays(t, 7);
+  const live = all.filter(r => r.status !== 'annulee' && r.status !== 'bloquee');
+  $('#sWait').textContent = all.filter(r => r.status === 'en_attente' && r.end_date >= t).length;
+  $('#sWeek').textContent = live.filter(r => r.start_date >= t && r.start_date <= wk).length;
+  $('#sUp').textContent = live.filter(r => r.end_date >= t).length;
+  $('#sMoney').textContent = all.filter(r => r.status === 'confirmee' && r.end_date >= t).reduce((a, r) => a + (r.total || price(r.dress_id)), 0) + ' ' + CUR;
+  $('#sEss').textContent = appts.filter(a => a.status !== 'annule' && a.day >= t).length;
+}
+
+function paintList() {
+  const t = DT.today(), q = $('#q').value.trim().toLowerCase();
+  let rows = all.filter(r => {
+    if (filter === 'en_attente') return r.status === 'en_attente' && r.end_date >= t;
+    if (filter === 'avenir') return r.end_date >= t && r.status !== 'annulee';
+    if (filter === 'passees') return r.end_date < t;
+    return true;
+  });
+  if (q) rows = rows.filter(r => [r.client_name, r.phone, r.dress_name, r.note].some(v => String(v || '').toLowerCase().includes(q)));
+  if (filter === 'passees') rows.reverse();
+  $('#none').hidden = rows.length > 0;
+  $('#rows').innerHTML = rows.map(r => {
+    const o = robe(r.dress_id), link = wa(r.phone);
+    const acts = [];
+    if (r.status === 'en_attente') acts.push(`<button class="btn sm" data-a="confirmee" data-id="${r.id}">Confirmer</button>`);
+    if (r.status === 'en_attente' || r.status === 'confirmee') acts.push(`<button class="btn line sm" data-a="annulee" data-id="${r.id}">Annuler</button>`);
+    if (r.status === 'annulee') acts.push(`<button class="btn line sm" data-a="en_attente" data-id="${r.id}">Rétablir</button>`);
+    acts.push(`<button class="btn line sm" data-a="suppr" data-id="${r.id}" title="Supprimer définitivement">✕</button>`);
+    return `<tr>
+      <td class="dates"><div class="nm">${fmt(r.start_date, { weekday: 'short', day: 'numeric', month: 'short' })}</div>${r.end_date !== r.start_date ? `<div class="sub">→ ${fmt(r.end_date, { weekday: 'short', day: 'numeric', month: 'short' })}</div>` : ''}</td>
+      <td><div class="dr"><span class="th" style="${o ? `background-image:url('${o.src}')` : ''}"></span><div><div class="nm">${esc(r.dress_name)}</div><div class="sub">${r.size ? 'Taille ' + esc(r.size) + ' · ' : ''}${r.total || price(r.dress_id)} ${CUR}</div>${r.accessoires ? `<div class="sub">+ ${esc(r.accessoires)}</div>` : ''}</div></div></td>
+      <td>${r.client_name ? `<div class="nm">${esc(r.client_name)}</div>` : '<div class="sub">—</div>'}
+          ${r.phone ? `<div class="sub"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>${link ? ` · <a class="wa" href="${link}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div>` : ''}
+          ${r.note ? `<div class="note">« ${esc(r.note)} »</div>` : ''}</td>
+      <td><span class="tag ${r.status}">${LABEL[r.status] || r.status}</span>${r.created_at ? `<div class="sub" style="margin-top:4px">reçue le ${fmt(r.created_at.slice(0, 10))}</div>` : ''}</td>
+      <td><div class="acts">${acts.join('')}</div></td></tr>`;
+  }).join('');
+}
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f; $('#tabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); paintList();
+});
+$('#q').addEventListener('input', paintList);
+$('#rows').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const id = b.dataset.id, a = b.dataset.a, r = all.find(x => String(x.id) === id);
+  if (a === 'suppr') {
+    if (!confirm(`Supprimer définitivement la réservation de ${r.client_name || r.dress_name} ? Cette action est irréversible.`)) return;
+    const res = await DB.remove(r.id); if (!res.ok) return toast(res.error);
+    toast('Réservation supprimée'); return load();
+  }
+  if (a === 'annulee' && !confirm('Annuler cette réservation ? Les dates redeviendront libres sur le site.')) return;
+  b.disabled = true;
+  const res = await DB.update(r.id, { status: a });
+  if (!res.ok) { b.disabled = false; return toast(res.error); }
+  toast(a === 'confirmee' ? 'Réservation confirmée' : a === 'annulee' ? 'Réservation annulée' : 'Réservation rétablie');
+  load();
+});
+
+// ---------- planning du mois ----------
+function paintPlan() {
+  const y = planMonth.getFullYear(), m = planMonth.getMonth(), n = new Date(y, m + 1, 0).getDate(), t = DT.today();
+  $('#pMonth').textContent = planMonth.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  const days = Array.from({ length: n }, (_, k) => DT.iso(new Date(y, m, k + 1)));
+  const head = '<thead><tr><th class="dname">Robe</th>' + days.map(d => {
+    const wd = DT.parse(d).getDay();
+    return `<th class="day${wd === 0 || wd === 6 ? ' we' : ''}${d === t ? ' now' : ''}"><span>${DT.parse(d).getDate()}</span></th>`;
+  }).join('') + '</tr></thead>';
+  const active = all.filter(r => r.status !== 'annulee');
+  const body = '<tbody>' + ROBES.map(o => '<tr><td class="dname">' + esc(o.d[0]) + '</td>' + days.map(d => {
+    const r = active.find(x => x.dress_id === o.id && d >= x.start_date && d <= x.end_date);
+    if (!r) return `<td class="c${d === t ? ' today' : ''}"></td>`;
+    const cls = [r.status, d === r.start_date ? 'first' : '', d === r.end_date ? 'last' : ''].join(' ');
+    return `<td class="c${d === t ? ' today' : ''}" title="${esc((r.client_name || LABEL[r.status]) + ' · ' + fmt(r.start_date) + ' → ' + fmt(r.end_date))}"><i class="${cls}"></i></td>`;
+  }).join('') + '</tr>').join('') + '</tbody>';
+  $('#plan').innerHTML = head + body;
+}
+$('#pPrev').addEventListener('click', () => { planMonth.setMonth(planMonth.getMonth() - 1); paintPlan(); });
+$('#pNext').addEventListener('click', () => { planMonth.setMonth(planMonth.getMonth() + 1); paintPlan(); });
+
+// ---------- ajouter / bloquer ----------
+// choix de la robe par vignettes, groupées Mariage / Outiya
+function buildPick() {
+  const groups = [['mariage', 'Mariage'], ['outiya', 'Outiya']];
+  $('#aPick').innerHTML = groups.map(([cat, label]) => {
+    const list = ROBES.filter(r => r.cat === cat); if (!list.length) return '';
+    return `<div class="pick-g"><h3>${label}</h3><div class="pick-row">${list.map(r =>
+      `<button type="button" class="pc" role="radio" aria-checked="false" data-id="${r.id}">
+         <span class="im" style="background-image:url('${r.src}')"></span>
+         <span class="n">${esc(r.d[0])}</span><span class="p">${r.d[1]} ${CUR}</span></button>`).join('')}</div></div>`;
+  }).join('');
+  selectDress(ROBES[0] && ROBES[0].id);
+}
+function selectDress(id) {
+  $('#aDress').value = id || '';
+  $('#aPick').querySelectorAll('.pc').forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === id)));
+  const o = robe(id); $('#aPicked').textContent = o ? '· ' + o.d[0] : '';
+}
+$('#aPick').addEventListener('click', e => { const b = e.target.closest('.pc'); if (b) selectDress(b.dataset.id); });
+$('#aPick').addEventListener('keydown', e => {
+  if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  const all = [...$('#aPick').querySelectorAll('.pc')], k = all.findIndex(b => b.dataset.id === $('#aDress').value);
+  const n = all[(k + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length];
+  selectDress(n.dataset.id); n.focus(); e.preventDefault();
+});
+$('#aStart').addEventListener('change', () => { if ($('#aEnd').value < $('#aStart').value) $('#aEnd').value = $('#aStart').value; });
+$('#addForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('#aDress').value, o = robe(id), s = $('#aStart').value, en = $('#aEnd').value;
+  $('#addErr').textContent = '';
+  if (!s || !en || en < s) { $('#addErr').textContent = 'Vérifiez les dates.'; return; }
+  const row = { dress_id: id, dress_name: o ? o.d[0] : id, start_date: s, end_date: en, status: $('#aType').value,
+    client_name: $('#aName').value.trim() || null, phone: $('#aPhone').value.trim() || null,
+    size: $('#aSize').value || null, note: $('#aNote').value.trim() || null };
+  const res = await DB.add(row);
+  if (!res.ok) { $('#addErr').textContent = res.error; return; }
+  toast(row.status === 'bloquee' ? 'Dates bloquées' : 'Réservation ajoutée');
+  ['#aName', '#aPhone', '#aNote'].forEach(k => $(k).value = ''); $('#aSize').value = '';
+  load();
+});
+
+// ---------- essayages ----------
+const ELABEL = { en_attente: 'En attente', confirme: 'Confirmé', annule: 'Annulé' };
+function paintAppts() {
+  const t = DT.today();
+  const rows = appts.filter(a => eFilter === 'en_attente' ? a.status === 'en_attente' && a.day >= t
+    : eFilter === 'avenir' ? a.day >= t && a.status !== 'annule' : true);
+  $('#eNone').hidden = rows.length > 0;
+  $('#eRows').innerHTML = rows.map(a => {
+    const link = wa(a.phone), acts = [];
+    if (a.status === 'en_attente') acts.push(`<button class="btn sm" data-a="confirme" data-id="${a.id}">Confirmer</button>`);
+    if (a.status !== 'annule') acts.push(`<button class="btn line sm" data-a="annule" data-id="${a.id}">Annuler</button>`);
+    else acts.push(`<button class="btn line sm" data-a="en_attente" data-id="${a.id}">Rétablir</button>`);
+    acts.push(`<button class="btn line sm" data-a="suppr" data-id="${a.id}" title="Supprimer définitivement">✕</button>`);
+    return `<tr>
+      <td class="dates"><div class="nm">${fmt(a.day, { weekday: 'short', day: 'numeric', month: 'short' })}</div><span class="slotb">${esc(a.slot.replace(':', 'h'))}</span></td>
+      <td><div class="nm">${esc(a.client_name || '—')}</div>
+          ${a.phone ? `<div class="sub"><a href="tel:${esc(a.phone)}">${esc(a.phone)}</a>${link ? ` · <a class="wa" href="${link}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div>` : ''}
+          ${a.note ? `<div class="note">« ${esc(a.note)} »</div>` : ''}</td>
+      <td>${a.robes ? esc(a.robes) : '<span class="sub">Pas de robe précisée</span>'}</td>
+      <td><span class="tag ${a.status}">${ELABEL[a.status] || a.status}</span>${a.created_at ? `<div class="sub" style="margin-top:4px">reçu le ${fmt(a.created_at.slice(0, 10))}</div>` : ''}</td>
+      <td><div class="acts">${acts.join('')}</div></td></tr>`;
+  }).join('');
+}
+$('#eTabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  eFilter = b.dataset.f; $('#eTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); paintAppts();
+});
+$('#eRows').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const a = appts.find(x => String(x.id) === b.dataset.id), act = b.dataset.a;
+  if (act === 'suppr') {
+    if (!confirm(`Supprimer définitivement le rendez-vous de ${a.client_name || 'cette cliente'} ? Cette action est irréversible.`)) return;
+    const r = await DB.apptRemove(a.id); if (!r.ok) return toast(r.error); toast('Rendez-vous supprimé'); return load();
+  }
+  if (act === 'annule' && !confirm('Annuler ce rendez-vous ? Le créneau redeviendra libre sur le site.')) return;
+  b.disabled = true;
+  const r = await DB.apptUpdate(a.id, { status: act });
+  if (!r.ok) { b.disabled = false; return toast(r.error); }
+  toast(act === 'confirme' ? 'Rendez-vous confirmé' : act === 'annule' ? 'Rendez-vous annulé' : 'Rendez-vous rétabli');
+  load();
+});
+
+// ---------- alertes : nouvelles demandes ----------
+const baseTitle = document.title;
+let alertsOn = localStorage.getItem('perle-admin-alertes') === '1';
+function paintAlertBtn() {
+  $('#alerts').classList.toggle('on', alertsOn);
+  $('#alerts span').textContent = alertsOn ? 'Alertes activées' : 'Activer les alertes';
+}
+$('#alerts').addEventListener('click', async () => {
+  if (!alertsOn && 'Notification' in window && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch (e) {} }
+  alertsOn = !alertsOn; localStorage.setItem('perle-admin-alertes', alertsOn ? '1' : '0'); paintAlertBtn();
+  if (alertsOn) { chime(); toast('Alertes activées : vous serez prévenue à chaque nouvelle demande.'); }
+});
+function chime() {
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    [880, 1175].forEach((f, k) => {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, ac.currentTime + k * .16); g.gain.exponentialRampToValueAtTime(.18, ac.currentTime + k * .16 + .02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + k * .16 + .5);
+      o.connect(g).connect(ac.destination); o.start(ac.currentTime + k * .16); o.stop(ac.currentTime + k * .16 + .55);
+    });
+  } catch (e) {}
+}
+let bellT;
+function bell(title, text) {
+  const el = $('#bell'); el.querySelector('b').textContent = title; el.querySelector('span').textContent = text;
+  el.classList.add('show'); clearTimeout(bellT); bellT = setTimeout(() => el.classList.remove('show'), 7000);
+}
+function checkNew() {
+  const items = [...all.filter(r => r.status === 'en_attente').map(r => ({ id: 'r' + r.id, title: 'Nouvelle demande de location',
+      text: `${r.dress_name} · ${fmt(r.start_date, { weekday: 'long', day: 'numeric', month: 'long' })} · ${r.client_name || ''}` })),
+    ...appts.filter(a => a.status === 'en_attente').map(a => ({ id: 'a' + a.id, title: 'Nouveau rendez-vous d\'essayage',
+      text: `${fmt(a.day, { weekday: 'long', day: 'numeric', month: 'long' })} à ${a.slot.replace(':', 'h')} · ${a.client_name || ''}` }))];
+  const waiting = items.length;
+  document.title = waiting ? `(${waiting}) ${baseTitle}` : baseTitle;
+  if (known === null) { known = new Set(items.map(i => i.id)); return; }      // premier chargement : pas d'alerte
+  const fresh = items.filter(i => !known.has(i.id));
+  items.forEach(i => known.add(i.id));
+  if (!fresh.length) return;
+  const f = fresh[fresh.length - 1], title = fresh.length > 1 ? `${fresh.length} nouvelles demandes` : f.title;
+  bell(title, f.text);
+  if (alertsOn) {
+    chime();
+    if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
+      try { new Notification(title, { body: f.text, icon: 'robes/03-face.webp' }); } catch (e) {}
+    }
+  }
+}
+// mise à jour automatique : toutes les 20 s, et tout de suite si le site est ouvert dans un autre onglet
+setInterval(() => { if (!$('#app').hidden) load(true); }, 20000);
+addEventListener('storage', e => { if (e.key && DB.demoKeys.includes(e.key) && !$('#app').hidden) load(true); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#app').hidden) load(true); });
+paintAlertBtn();
+
+boot();
+})();
+</script>
+</body>
+</html>

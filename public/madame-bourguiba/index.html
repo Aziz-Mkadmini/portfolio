@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="fr" class="js-intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madame Bourguiba — Location de robes de mariée et outiya</title>
+<meta name="description" content="Madame Bourguiba, location de robes de mariée et d'outiya à Mégrine, Tunis. Choisissez votre robe et réservez votre jour en ligne.">
+<!-- aperçu de partage (WhatsApp, Facebook, Instagram…). Une fois le site en ligne, mettez l'adresse complète :
+     ex. content="https://madamebourguiba.tn/robes/partage.jpg" -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madame Bourguiba">
+<meta property="og:title" content="Madame Bourguiba — Location de robes de mariée & outiya">
+<meta property="og:description" content="Choisissez votre robe, réservez votre jour et prenez rendez-vous pour l'essayage. Mégrine, Tunis.">
+<meta property="og:image" content="robes/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2E1D8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500&display=swap">
+<style>
+:root{
+  --ink:#3A2620; --ink-2:#2B1813; --muted:#8A6F66; --pink:#F2BDB6; --rose-gold:#B88068; --line:#E3CFC6;
+  --dark:#1E1310; --ease:cubic-bezier(.2,.8,.2,1);
+  --n:1; --nx:0px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#F2E1D8}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden;background:#F2E1D8}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+
+/* ---------- hero + stage ---------- */
+.hero,.nav{transition:filter .22s var(--ease)}
+body.dim .hero,body.dim .nav{filter:blur(11px) saturate(.96)}
+.hero{position:fixed;inset:0;overflow:hidden}
+.copy{display:none}
+.rack{position:absolute;inset:0}
+.track{position:absolute;inset:0}
+.stage{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0}
+.plate{position:absolute;left:0;top:0;width:1440px;height:900px;max-width:none}
+.plate.m{transform:scaleX(-1)}
+.plate.ml{left:-1440px}.plate.mr{left:1440px}
+.rail{position:absolute;left:17.7px;top:9.9px;width:1413.8px;height:902.2px;max-width:none;pointer-events:none}
+.hl{position:absolute;left:83.4px;top:122.5px;font:400 94.5px/83px Anton,Impact,sans-serif;text-transform:uppercase;color:var(--ink-2);transform:scaleX(.913);transform-origin:0 0;white-space:nowrap;letter-spacing:0}
+.hl span{display:block}
+.sub{position:absolute;left:443px;top:184.7px;width:232px;font-size:16.3px;line-height:24.5px;color:var(--ink)}
+.credit{position:absolute;right:120px;top:858px;display:flex;gap:14px;font-size:10.5px;color:var(--ink)}
+.credit span{opacity:.8}
+.credit a,.credit button{font-size:10.5px;color:var(--ink);opacity:.8;text-decoration:underline;text-underline-offset:2px}
+.credit a:hover,.credit button:hover{opacity:1;color:#8E5B46}
+
+/* ---------- dresses ---------- */
+.dresses{position:absolute;inset:0;pointer-events:none}
+.dresses.wait{visibility:hidden}
+.dress{position:absolute;top:291px;width:0;height:0;transition:left .34s var(--ease),opacity .22s linear}
+.dress .art{position:absolute;background-repeat:no-repeat;filter:drop-shadow(0 7px 9px rgba(96,52,38,.16));transition:transform .22s var(--ease),opacity .18s linear,filter .22s var(--ease);will-change:transform}
+.dress .side{background-image:var(--side);opacity:1;transform:var(--rest,none)}
+.dress .front{background-image:var(--sheet);opacity:0;transform:scaleX(.58)}
+.dress.on{z-index:40!important}
+.dress.on .side{opacity:0;transform:scale(var(--k)) scaleX(.55)}
+.dress.on .front{opacity:1;transform:scale(var(--k));filter:drop-shadow(0 22px 24px rgba(96,52,38,.26))}
+.dress.flying{z-index:26!important}
+.dress.gone{opacity:0;visibility:hidden}
+.dress.off{opacity:0;visibility:hidden}
+
+/* ---------- catégories ---------- */
+.cats{position:absolute;left:830px;top:196px;transform:translateX(-50%);display:flex;gap:12px;z-index:46}  /* centré sur le portant */
+.cats button{height:46px;min-width:160px;padding:0 28px;border-radius:2px;font:600 12.5px/46px Inter,sans-serif;text-transform:uppercase;letter-spacing:.18em;
+  background:rgba(255,248,244,.55);color:var(--rose-gold);box-shadow:inset 0 0 0 1px rgba(184,128,104,.55);
+  transition:background .25s,color .25s,box-shadow .25s}
+.cats button:hover{background:rgba(255,248,244,.9);box-shadow:inset 0 0 0 1px var(--rose-gold)}
+.cats button.act{background:linear-gradient(135deg,#CB9A82 0%,#B88068 55%,#A56E58 100%);color:#FFF8F4;
+  box-shadow:0 8px 18px -6px rgba(150,90,65,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.js-intro .cats{opacity:0}
+.dress.notr,.dress.notr .art{transition:none!important}
+
+.hits{position:absolute;inset:0}
+.hit{position:absolute;top:276px;height:592px;z-index:50;outline:none}
+.hit:focus-visible{outline:2px solid rgba(58,38,32,.35);outline-offset:-6px;border-radius:14px}
+.hits.off{pointer-events:none}
+
+.sticker{position:absolute;z-index:45;font:700 10px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.11em;background:var(--pink);color:var(--ink);padding:7px 13px 6px;box-shadow:0 3px 8px rgba(96,52,38,.18);white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,0) rotate(-5deg) scale(.9);transition:opacity .16s linear,transform .2s var(--ease)}
+.sticker.show{opacity:1;pointer-events:auto;transform:translate(-50%,0) rotate(-5deg) scale(1)}
+
+.bag{position:absolute;left:84.4px;top:667.7px;width:205.3px;height:197.2px;z-index:30;transform-origin:50% 100%}
+.bag::before{content:"";position:absolute;left:4%;width:94%;bottom:-6px;height:22px;background:radial-gradient(closest-side,rgba(110,62,46,.32),transparent);filter:blur(3px)}
+.bag img{position:absolute;left:-78.3px;top:-642.6px;width:1383.2px;height:891px;max-width:none;pointer-events:none}
+.badge{position:absolute;left:182.6px;top:45.3px;width:40px;height:40px;border-radius:50%;background:#F7C9C4;color:var(--ink);font:500 15px/40px Inter,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(96,52,38,.14)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:0;z-index:20}
+.logo{position:absolute;left:calc(var(--nx) + 86px*var(--n));top:calc(24px*var(--n));display:flex;flex-direction:column;align-items:center;text-decoration:none;white-space:nowrap;color:#A56E58}
+.logo .l1{font:600 calc(10.5px*var(--n))/1 Inter,sans-serif;letter-spacing:.62em;margin-right:-.62em;text-transform:uppercase;color:var(--ink);opacity:.78}
+.logo .l2{font:500 calc(40px*var(--n))/.95 "Cormorant Garamond",Georgia,serif;letter-spacing:.03em;margin-top:calc(5px*var(--n))}
+.logo .l3{display:block;width:calc(34px*var(--n));height:1px;background:currentColor;opacity:.55;margin-top:calc(7px*var(--n))}
+.pill{position:relative;height:calc(46px*var(--n));border-radius:2px;
+  background:rgba(255,248,244,.62);color:#8E5B46;box-shadow:inset 0 0 0 1px rgba(184,128,104,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font:600 calc(12px*var(--n))/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  display:flex;align-items:center;gap:calc(12px*var(--n));padding:0 calc(9px*var(--n)) 0 calc(16px*var(--n));white-space:nowrap;
+  transition:background .25s,box-shadow .25s,color .25s}
+.pill:hover{background:rgba(255,248,244,.92);box-shadow:inset 0 0 0 1px var(--rose-gold),0 8px 18px -10px rgba(150,90,65,.5)}
+.pill svg{width:calc(17px*var(--n));height:calc(17px*var(--n));fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pill .cnt{min-width:calc(28px*var(--n));height:calc(28px*var(--n));padding:0 calc(6px*var(--n));border-radius:2px;background:linear-gradient(135deg,#CB9A82,#B88068 55%,#A56E58);color:#FFF8F4;font:600 calc(12.5px*var(--n))/1 Inter,sans-serif;letter-spacing:0;display:grid;place-items:center}
+
+/* ---------- caption ---------- */
+.cap{position:absolute;width:520px;transform-origin:50% 0;z-index:35;text-align:center;pointer-events:none}
+.cap .l1{font:600 16px/1.35 Inter,sans-serif;color:var(--ink);letter-spacing:-.005em;transition:opacity .14s linear}
+.cap .l2{font-size:11px;line-height:1.4;color:var(--muted);margin-top:3px;transition:opacity .14s linear}
+.cap.swap .l1,.cap.swap .l2{opacity:0}
+.toast{position:absolute;top:16px;left:50%;transform:translate(-50%,8px);background:var(--dark);color:#FBF1EC;font:600 12px/1.2 Inter,sans-serif;padding:9px 18px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .22s linear,transform .3s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* intro hidden state */
+.js-intro .hl span,.js-intro .sub,.js-intro .dresses,.js-intro .bag,.js-intro .logo,.js-intro .pill,.js-intro .links,.js-intro .wa-float,.js-intro .cap,.js-intro .copy>*{opacity:0}
+
+/* ---------- overlays ---------- */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(58,38,32,.10);opacity:0;visibility:hidden;transition:opacity .2s linear,visibility 0s .2s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .2s linear}
+.panel{position:fixed;left:50%;top:50%;z-index:70;opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.955);transition:transform .24s var(--ease),opacity .2s linear,visibility 0s .24s}
+.panel.on{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);transition:transform .24s var(--ease),opacity .2s linear}
+.x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--dark);display:grid;place-items:center;z-index:3}
+.x svg{width:12px;height:12px;stroke:#FBF1EC;stroke-width:1.8;stroke-linecap:round}
+
+.pdp{width:min(70vw,1040px);height:min(86vh,720px);border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#FBF5F1,#F7ECE6 60%,#F8E3E0);box-shadow:0 30px 80px rgba(70,35,25,.22),0 4px 14px rgba(70,35,25,.08);display:grid;grid-template-columns:46% 54%}
+.ph{position:relative;background:#EEE0D4;overflow:hidden}
+.ph.alt{background:#E9DCD0}
+.ph .view{position:absolute;inset:0;transition:opacity .2s linear}
+.ph .view.hide{opacity:0;pointer-events:none}
+.model{position:absolute;top:0;left:50%;height:100%;transform:translateX(-50%);background-repeat:no-repeat}
+.hanger{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% - 24px));background-repeat:no-repeat;background-image:var(--sheet);filter:drop-shadow(0 10px 14px rgba(96,52,38,.18))}
+.tog{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+/* galerie des photos portées */
+.model{transition:opacity .18s linear}
+.model.fade{opacity:0}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,248,244,.88);display:grid;place-items:center;box-shadow:0 2px 8px rgba(70,35,25,.16);z-index:2;transition:background .15s}
+.gnav:hover{background:#FFF8F4}
+.gnav svg{width:12px;height:12px;fill:none;stroke:var(--dark);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gnav.prev{left:14px}.gnav.next{right:14px}
+.gdots{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,248,244,.7);box-shadow:0 0 0 1px rgba(70,35,25,.12);transition:background .15s,transform .15s}
+.gdots i.on{background:var(--dark);transform:scale(1.15)}
+.vm.single .gnav,.vm.single .gdots{display:none}
+.tog button{height:30px;padding:0 14px;border-radius:999px;font:600 11.5px/30px Inter,sans-serif;background:#FFF8F4;color:var(--ink);white-space:nowrap}
+.tog button.act{background:var(--dark);color:#FBF1EC}
+.info{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.info-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:44px 48px 28px 40px;
+  scrollbar-width:thin;scrollbar-color:#DCC3BA transparent;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}
+.info-body::-webkit-scrollbar{width:6px}
+.info-body::-webkit-scrollbar-thumb{background:#DCC3BA;border-radius:3px}
+.info-body::-webkit-scrollbar-track{background:transparent}
+.info-foot{display:flex;align-items:center;gap:18px;padding:14px 48px 16px 40px;border-top:1px solid var(--line);background:rgba(252,247,244,.92)}
+.info-foot .sum{flex:1;min-width:0}
+.info-foot .when{margin:0;font-size:14px;min-height:0}
+.info-foot .when:empty::before{content:'Aucun jour choisi';color:var(--muted);font-weight:500}
+.info-foot .hint{margin-top:2px}
+.info-foot .put{width:auto;min-width:210px;max-width:none;margin:0;flex:none}
+.info .mk{font:500 17px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-gold)}
+.info h2{font:700 32px/1.1 Inter,sans-serif;letter-spacing:-.02em;color:var(--dark);margin-top:30px}
+.info .pr{font-size:17px;font-weight:600;margin-top:18px}
+.info .pr small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.info .ds{font-size:14px;line-height:1.55;max-width:400px;margin-top:12px}
+.info .fs{font-size:12px;font-weight:700;margin-top:22px}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chips button{width:42px;height:36px;border:1px solid #DCC3BA;background:#FFF9F6;font-size:12.5px;font-weight:500;border-radius:2px;transition:background .15s,color .15s}
+.chips button.sel{background:var(--dark);color:#FBF1EC;border-color:var(--dark)}
+.hint{font-size:11.5px;color:var(--muted);margin-top:9px}
+.hint.err{color:#B4473C}
+.put{display:block;width:100%;max-width:440px;height:50px;margin-top:16px;background:var(--dark);color:#FBF1EC;text-transform:uppercase;font-size:12.5px;font-weight:700;letter-spacing:.14em;border-radius:2px;transition:background .2s}
+.put:disabled{cursor:default}
+/* calendrier de réservation */
+.cal{max-width:360px;margin-top:10px;border:1px solid var(--line);background:#FFFBF8;padding:10px 12px 10px;border-radius:2px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-h b{font-size:13px;font-weight:600;text-transform:capitalize;color:var(--dark)}
+.cal-h button{width:30px;height:28px;font-size:18px;line-height:1;color:var(--dark);border-radius:2px}
+.cal-h button:hover:not(:disabled){background:#F3E6DE}
+.cal-h button:disabled{opacity:.25;cursor:default}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-w span{font-size:10.5px;font-weight:600;color:var(--muted);text-align:center;padding:2px 0}
+.cal-g button{height:30px;font-size:12.5px;color:var(--ink);border-radius:2px;position:relative}
+.cal-g button:hover:not(:disabled){background:#F3E6DE}
+.cal-g button:disabled{color:#CDBAB2;cursor:default}
+.cal-g button.busy{cursor:not-allowed;color:#B79C93;background:repeating-linear-gradient(135deg,#F3E3DC 0 4px,#FBF1EC 4px 8px);text-decoration:line-through}
+.cal-g button.busy.shake{animation:shake .32s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.cal-g button.in{background:#F2BDB6;color:var(--dark)}
+.cal-g button.s0,.cal-g button.s1{background:var(--dark);color:#FBF1EC}
+.cal-g button.today{box-shadow:inset 0 0 0 1px #CFB3A8}
+.cal-k{display:flex;gap:12px;margin-top:8px;font-size:10.5px;color:var(--muted)}
+.cal-k i{display:inline-block;width:9px;height:9px;margin-right:4px;vertical-align:-1px;border-radius:1px}
+.k-free{background:#FFFBF8;box-shadow:inset 0 0 0 1px #CFB3A8}.k-busy{background:#E9D3CB}.k-sel{background:var(--dark)}
+.cal.loading .cal-g{opacity:.35;pointer-events:none}
+.when{font-size:12.5px;font-weight:600;color:var(--dark);margin-top:8px;min-height:18px}
+.form{max-width:440px}
+.form input,.form textarea{display:block;width:100%;margin-top:8px;padding:11px 12px;font:13.5px Inter,sans-serif;color:var(--ink);background:#FFFBF8;border:1px solid #DCC3BA;border-radius:2px;outline:none;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--dark)}
+.form .bad{border-color:#B4473C}
+.put.done{background:#5E3A30}
+.fit{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;max-width:440px}
+.fit summary{list-style:none;cursor:pointer;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:9px}
+.fit summary::-webkit-details-marker{display:none}
+.fit summary::before{content:"";border-left:6px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .2s var(--ease)}
+.fit[open] summary::before{transform:rotate(90deg)}
+.fit p{font-size:12.5px;line-height:1.55;margin-top:8px}
+.late{font-size:11.5px;color:var(--muted);margin-top:18px}
+
+.bagp{width:min(430px,92vw);height:min(86vh,720px);padding:40px 30px 26px;border-radius:22px;background:linear-gradient(135deg,#FBF5F1,#F7ECE6 60%,#F8E3E0);box-shadow:0 30px 80px rgba(70,35,25,.22),0 4px 14px rgba(70,35,25,.08);display:flex;flex-direction:column}
+.bagp h2{font:600 27px/1.15 Inter,sans-serif;letter-spacing:-.025em;color:var(--dark);padding-right:40px}
+.rows{flex:1;overflow:auto;margin-top:22px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.th{width:62px;height:80px;border-radius:10px;background:#F3E6DE;position:relative;overflow:hidden}
+.th i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background-image:var(--sheet);background-repeat:no-repeat}
+.row .nm{font-size:14px;font-weight:600;color:var(--dark)}
+.row .cl{font-size:12px;color:var(--muted);margin-top:3px}
+.row .rm{font-size:11.5px;color:var(--muted);text-decoration:underline;margin-top:6px}
+.row .st{font-size:11.5px;font-weight:600;margin-top:6px;display:inline-block;padding:3px 8px;border-radius:2px}
+.row .st.wait{background:#FBEBD2;color:#A06A1F}
+.row .st.ok{background:#E3F0E7;color:#3F7D57}
+.row .st.off{background:#EEE8E6;color:#8A7A75}
+.row.cancel .nm,.row.cancel .p{text-decoration:line-through;color:var(--muted)}
+.row .p{font-size:13.5px;font-weight:600;align-self:start;margin-top:4px}
+.empty{font-size:13.5px;color:var(--muted);line-height:1.5;padding:24px 0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;font-size:13px}
+.tot b{font-size:19px;color:var(--dark)}
+
+/* ---------- phones ---------- */
+@media (max-width:819px){
+  body{overflow-x:hidden;overflow-y:auto;background:radial-gradient(130% 55% at 50% 0%,#F6E5D9,transparent 70%),#EED7C9}
+  html{background:#EED7C9}
+  .hero{position:relative;inset:auto;min-height:100svh;overflow:visible}
+  .nav{position:absolute;height:auto}
+  .logo{left:20px;top:16px}
+  .logo .l1{font-size:8.5px}
+  .logo .l2{font-size:27px;margin-top:4px}
+  .logo .l3{width:24px;margin-top:5px}
+  .pill{height:40px;font-size:10.5px;letter-spacing:.12em;gap:8px;padding:0 6px 0 11px}
+  .pill svg{width:18px;height:18px}
+  .pill .lb{display:none}  /* sur téléphone : icône calendrier + nombre */
+  .pill{padding:0 6px 0 10px}
+  .pill .cnt{min-width:26px;height:26px;font-size:12px}
+  .copy{display:block;padding:92px 20px 6px}
+  .copy .h{font:400 clamp(56px,17vw,84px)/.87 Anton,Impact,sans-serif;letter-spacing:-.3px;text-transform:uppercase;color:var(--ink-2)}
+  .copy .h span{display:block}
+  .copy p{font-size:15.5px;line-height:1.48;max-width:300px;margin-top:14px}
+  .copy .cats{position:static;transform:none;justify-content:center;margin:20px auto 0;max-width:340px}
+  .copy .cats button{height:42px;line-height:42px;padding:0 18px;min-width:0;flex:1}
+  .hl,.sub,.plate.m{display:none}
+  .rack{position:relative;inset:auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 64px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 64px,#000 calc(100% - 36px),transparent 100%)}
+  .rack::-webkit-scrollbar{display:none}
+  .track{position:relative;inset:auto;overflow:hidden}
+  .cap{position:relative;width:auto;transform:none!important;left:auto!important;top:auto!important;padding:4px 20px 26px;min-height:92px}
+  .toast{top:52px}
+  .panel{left:0;top:0;transform:scale(.955);transform-origin:50% 50%}
+  .panel.on{transform:none}
+  .pdp,.bagp{width:100vw;height:100dvh;border-radius:0}
+  .pdp{display:block;overflow:auto}
+  .ph{height:47dvh}
+  .info{display:block;overflow:visible}
+  .info-body{overflow:visible;padding:24px 22px 18px;-webkit-mask-image:none;mask-image:none}
+  .info-foot{position:sticky;bottom:0;z-index:3;padding:12px 18px calc(12px + env(safe-area-inset-bottom));gap:12px}
+  .info-foot .put{min-width:0;padding:0 18px;height:46px}
+  .info h2{font-size:27px;margin-top:20px}
+}
+
+/* ---------- navigation : Essayage / Contact / Conditions ---------- */
+.navr{position:absolute;right:calc(var(--nx) + 62px*var(--n));top:calc(26px*var(--n));display:flex;align-items:center;gap:calc(26px*var(--n))}
+.links{display:flex;gap:calc(24px*var(--n))}
+.links button{position:relative;font:600 calc(11.5px*var(--n))/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8E5B46;padding:8px 0}
+.links button::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.links button:hover::after{transform:scaleX(1)}
+.menu-btn{display:none}
+.mmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;background:#FFFBF8;border:1px solid var(--line);border-radius:2px;box-shadow:0 18px 40px -18px rgba(70,35,25,.4);padding:6px;z-index:5}
+.mmenu button{display:block;width:100%;text-align:left;padding:12px 14px;font-size:13.5px;font-weight:600;color:var(--dark);border-radius:2px}
+.mmenu button:hover{background:#F8EBE5}
+/* ---------- bouton WhatsApp flottant ---------- */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:25;display:flex;align-items:center;gap:9px;height:50px;padding:0 18px 0 14px;border-radius:2px;
+  background:linear-gradient(135deg,#CB9A82,#B88068 55%,#A56E58);color:#FFF8F4;text-decoration:none;font:600 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 14px 28px -12px rgba(110,62,46,.65);transition:transform .2s var(--ease),box-shadow .2s}
+.wa-float:hover{transform:translateY(-2px);box-shadow:0 18px 32px -12px rgba(110,62,46,.75)}
+.wa-float svg{width:22px;height:22px;fill:currentColor}
+body.dim .wa-float{opacity:0;pointer-events:none}
+/* ---------- fiche robe : conditions, accessoires, consentement ---------- */
+.cond-link{display:block;margin-top:10px;font-size:12px;font-weight:600;color:#8E5B46;text-align:left}
+.cond-link:hover{text-decoration:underline}
+.info .fs .opt,.ipanel .fs .opt{font-weight:500;color:var(--muted)}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;max-width:440px}
+.acc button{height:34px;padding:0 12px;border-radius:2px;font-size:12px;font-weight:500;color:var(--ink);background:#FFF9F6;border:1px solid #DCC3BA;transition:background .15s,color .15s,border-color .15s}
+.acc button small{color:var(--muted);margin-left:4px}
+.acc button.sel{background:#F8E6DE;border-color:#B88068;color:#7E4E3B}
+.acc button.sel::before{content:"✓ ";font-weight:700}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:12px;line-height:1.45;color:var(--ink);cursor:pointer}
+.consent input{width:16px!important;height:16px;margin:1px 0 0!important;padding:0!important;flex:none;accent-color:#B88068}
+.consent button,.consent a{color:#8E5B46;text-decoration:underline;font-size:12px}
+.consent.bad span{color:#B4473C}
+/* ---------- panneaux Contact / Conditions / Essayage ---------- */
+.ipanel{width:min(560px,92vw);max-height:min(88vh,780px);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;
+  background:linear-gradient(135deg,#FBF5F1,#F7ECE6 60%,#F8E3E0);box-shadow:0 30px 80px rgba(70,35,25,.22),0 4px 14px rgba(70,35,25,.08)}
+.ipanel.wide{width:min(900px,94vw);height:min(88vh,760px)}
+.panel.stack{z-index:72}
+.ip-body{flex:1;min-height:0;overflow-y:auto;padding:40px 40px 30px;scrollbar-width:thin;scrollbar-color:#DCC3BA transparent}
+.ip-body::-webkit-scrollbar{width:6px}.ip-body::-webkit-scrollbar-thumb{background:#DCC3BA;border-radius:3px}
+.ipanel .eyebrow{font:500 15px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-gold)}
+.ipanel h2{font:700 30px/1.1 Inter,sans-serif;letter-spacing:-.02em;color:var(--dark);margin-top:14px;padding-right:40px}
+.ipanel .lead{font-size:14px;line-height:1.55;margin-top:10px;max-width:560px}
+.ipanel .fs{font-size:12px;font-weight:700;margin-top:22px}
+.ipanel .small{font-size:12.5px;color:var(--muted);margin-top:16px}
+.ipanel .lnk{color:#8E5B46;text-decoration:underline;font-size:12.5px}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:22px}
+.ct .ct-h{grid-column:1/-1}
+.ct .k{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ct .v{font-size:14px;line-height:1.5;margin-top:5px;color:var(--dark)}
+.ct .v a{color:var(--dark);text-decoration:none;border-bottom:1px solid #DCC3BA}
+.ct .v table{border-collapse:collapse}.ct .v td{padding:2px 18px 2px 0;font-size:13.5px}.ct .v td+td{color:var(--muted)}
+.ct-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.btn2{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:2px;font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;color:#8E5B46;box-shadow:inset 0 0 0 1px rgba(184,128,104,.55);transition:background .2s}
+.btn2:hover{background:#FFF4EF}
+.btn2.solid{background:linear-gradient(135deg,#CB9A82,#B88068 55%,#A56E58);color:#FFF8F4;box-shadow:none}
+.map{margin-top:20px;height:220px;border-radius:2px;overflow:hidden;background:#EEDFD7;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.ip-cta{margin-top:20px;font-size:13px;font-weight:600;color:#8E5B46}
+.ip-cta:hover{text-decoration:underline}
+.cond{margin-top:18px}
+.cond div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.cond div:last-child{border-bottom:1px solid var(--line)}
+.cond dt{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--dark)}
+.cond dd{font-size:13.5px;line-height:1.55}
+.ess{display:grid;grid-template-columns:340px 1fr;gap:34px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.slots .small{grid-column:1/-1;margin:0}
+.slots button{height:38px;border-radius:2px;font-size:13px;font-weight:600;color:var(--ink);background:#FFFBF8;border:1px solid #E2CBC1;transition:background .15s,color .15s}
+.slots button:hover:not(:disabled){background:#F8EBE5}
+.slots button:disabled{color:#C9B4AB;background:repeating-linear-gradient(135deg,#F3E3DC 0 4px,#FBF1EC 4px 8px);text-decoration:line-through;cursor:not-allowed}
+.slots button.sel{background:var(--dark);color:#FBF1EC;border-color:var(--dark)}
+.epick{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:10px}
+.epick button{padding:6px 4px 7px;border-radius:2px;background:#FFFBF8;box-shadow:inset 0 0 0 1px #EAD7CE;position:relative;transition:box-shadow .15s}
+.epick button i{display:block;height:74px;background:center/contain no-repeat}
+.epick button span{display:block;font-size:10.5px;font-weight:600;margin-top:4px;line-height:1.2;color:var(--dark)}
+.epick button.sel{box-shadow:inset 0 0 0 2px #B88068;background:#FFF6F1}
+.epick button.sel::after{content:"✓";position:absolute;top:4px;right:4px;width:17px;height:17px;display:grid;place-items:center;border-radius:2px;background:#B88068;color:#fff;font-size:10px;font-weight:700}
+.eform{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.eform .fs,.eform textarea,.eform .consent{grid-column:1/-1}
+.ipanel .info-foot{padding:14px 40px 16px}
+/* ---------- mes demandes ---------- */
+.rows h3{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:16px 0 2px}
+.row .wa-l{display:inline-block;margin-top:6px;margin-left:6px;font-size:11.5px;font-weight:600;color:#3F7D57;text-decoration:none}
+.row .wa-l:hover{text-decoration:underline}
+.th.rdv{display:grid;place-items:center;color:#B88068}
+.th.rdv svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4}
+@media (max-width:819px){
+  .navr{right:14px;top:16px;gap:8px}
+  .links{display:none}
+  .menu-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:2px;color:#8E5B46;background:rgba(255,248,244,.62);box-shadow:inset 0 0 0 1px rgba(184,128,104,.6)}
+  .menu-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+  .wa-float{right:14px;bottom:14px;height:52px;width:52px;padding:0;justify-content:center;border-radius:50%}
+  .wa-float span{display:none}
+  .wa-float svg{width:26px;height:26px}
+  .credit{right:auto;left:330px;top:862px}
+  .ipanel,.ipanel.wide{width:100vw;height:100dvh;max-height:none;border-radius:0}
+  .ip-body{padding:28px 22px 24px}
+  .ipanel h2{font-size:26px}
+  .ct{grid-template-columns:1fr}
+  .cond div{grid-template-columns:1fr;gap:4px}
+  .ess{grid-template-columns:1fr;gap:6px}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .eform{grid-template-columns:1fr}
+  .ipanel .info-foot{padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="/" aria-label="Madame Bourguiba, accueil"><span class="l1">Madame</span><span class="l2">Bourguiba</span><span class="l3" aria-hidden="true"></span></a>
+  <div class="navr">
+    <nav class="links" aria-label="Infos boutique">
+      <button type="button" data-open="essayage">Essayage</button>
+      <button type="button" data-open="contact">Contact</button>
+      <button type="button" data-open="conditions">Conditions</button>
+    </nav>
+  <button class="pill" type="button" aria-label="Ouvrir mes réservations"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 14l2.2 2.2L15.5 12"/></svg><span class="lb">Mes réservations</span><span class="cnt">0</span></button>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    <div class="mmenu" hidden>
+      <button type="button" data-open="essayage">Rendez-vous d'essayage</button>
+      <button type="button" data-open="contact">Contact &amp; adresse</button>
+      <button type="button" data-open="conditions">Conditions de location</button>
+    </div>
+  </div>
+</header>
+<a class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Écrire à la boutique sur WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.3-.2Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<main class="hero">
+  <div class="copy" aria-hidden="true">
+    <div class="h"><span>Louez-la.</span><span>Brillez.</span></div>
+  </div>
+  <div class="rack">
+    <div class="track">
+      <div class="stage">
+        <img class="plate m ml" alt="" aria-hidden="true">
+        <img class="plate main" alt="">
+        <img class="plate m mr" alt="" aria-hidden="true">
+        <img class="rail" alt="">
+        <h1 class="hl"><span>Louez-la.</span><span>Brillez.</span></h1>
+        <div class="dresses wait"></div>
+        <div class="hits"></div>
+        <button class="sticker" type="button" tabindex="-1">Voir cette pièce</button>
+        <button class="bag" type="button" aria-label="Ouvrir mes réservations"><img alt=""><span class="badge">0</span></button>
+        <div class="credit"><span>Madame Bourguiba · Mégrine, Tunis</span><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><button type="button" data-open="conditions">Conditions</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="cap" aria-live="polite">
+    <div class="l1">Trouvez votre robe du soir.</div>
+    <div class="l2">Survolez pour parcourir. Cliquez pour la voir portée.</div>
+    <div class="toast" role="status"></div>
+  </div>
+</main>
+
+<div class="scrim"></div>
+
+<div class="panel pdp" role="dialog" aria-modal="true" aria-labelledby="pdpName">
+  <button class="x" type="button" aria-label="Fermer"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+  <div class="ph">
+    <div class="view vm"><div class="model"></div>
+      <button class="gnav prev" type="button" aria-label="Photo précédente"><svg viewBox="0 0 12 12"><path d="M8 1L3 6l5 5"/></svg></button>
+      <button class="gnav next" type="button" aria-label="Photo suivante"><svg viewBox="0 0 12 12"><path d="M4 1l5 5-5 5"/></svg></button>
+      <div class="gdots" aria-hidden="true"></div>
+    </div>
+    <div class="view vh hide"><div class="hanger"></div></div>
+    <div class="tog"><button type="button" class="act" data-v="m">Portée</button><button type="button" data-v="h">Sur cintre</button></div>
+  </div>
+  <div class="info">
+    <div class="info-body">
+      <div class="mk">Madame Bourguiba</div>
+      <h2 id="pdpName"></h2>
+      <div class="pr"></div>
+      <p class="ds"></p>
+      <button type="button" class="cond-link" data-open="conditions">Caution, retrait, retouches : voir les conditions de location →</button>
+      <div class="fs">Choisissez votre jour</div>
+      <div class="cal" aria-label="Calendrier des disponibilités">
+        <div class="cal-h"><button type="button" class="cal-prev" aria-label="Mois précédent">‹</button><b class="cal-m"></b><button type="button" class="cal-next" aria-label="Mois suivant">›</button></div>
+        <div class="cal-w"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="cal-g"></div>
+        <div class="cal-k"><span><i class="k-free"></i>Libre</span><span><i class="k-busy"></i>Déjà réservée</span><span><i class="k-sel"></i>Votre jour</span></div>
+      </div>
+      <div class="fs">Votre taille</div>
+      <div class="chips"></div>
+      <div class="fs">Accessoires <span class="opt">(facultatif)</span></div>
+      <div class="acc"></div>
+      <div class="form" hidden>
+        <div class="fs">Vos coordonnées</div>
+        <input class="f-name" type="text" autocomplete="name" placeholder="Nom et prénom" maxlength="80">
+        <input class="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Téléphone (ex. 22 123 456)" maxlength="20">
+        <textarea class="f-note" rows="2" maxlength="300" placeholder="Message pour la boutique (facultatif)"></textarea>
+        <label class="consent"><input type="checkbox" class="f-ok"><span>J'accepte les <button type="button" data-open="conditions">conditions de location</button> et l'utilisation de mes coordonnées pour traiter ma demande (<a href="confidentialite.html" target="_blank" rel="noopener">confidentialité</a>).</span></label>
+      </div>
+      <details class="fit"><summary>Matière &amp; coupe</summary><p></p></details>
+    </div>
+    <div class="info-foot">
+      <div class="sum"><div class="when"></div><div class="hint">Choisissez un jour et une taille.</div></div>
+      <button class="put" type="button">Réserver</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel bagp" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+  <button class="x" type="button" aria-label="Fermer"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+  <h2 id="bagTitle">Vos demandes.</h2>
+  <div class="rows"></div>
+  <div class="tot"><span>Total des locations</span><b>0 DT</b></div>
+</div>
+
+<div class="panel ipanel" id="pContact" role="dialog" aria-modal="true" aria-labelledby="tContact">
+  <button class="x" type="button" aria-label="Fermer"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+  <div class="ip-body">
+    <div class="eyebrow">Madame Bourguiba</div>
+    <h2 id="tContact">Nous trouver.</h2>
+    <div class="ct">
+      <div><div class="k">Adresse</div><div class="v c-addr"></div></div>
+      <div><div class="k">Téléphone</div><div class="v c-tel"></div></div>
+      <div class="ct-h"><div class="k">Horaires</div><div class="v c-hours"></div></div>
+    </div>
+    <div class="ct-acts">
+      <a class="btn2 solid c-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn2 c-ig" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn2 c-dir" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+    <div class="map"><iframe class="c-map" title="Plan d'accès à la boutique" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <button type="button" class="ip-cta" data-open="essayage">Prendre rendez-vous d'essayage →</button>
+  </div>
+</div>
+
+<div class="panel ipanel" id="pConditions" role="dialog" aria-modal="true" aria-labelledby="tCond">
+  <button class="x" type="button" aria-label="Fermer"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+  <div class="ip-body">
+    <div class="eyebrow">Madame Bourguiba</div>
+    <h2 id="tCond">Conditions de location.</h2>
+    <dl class="cond"></dl>
+    <p class="small">Une question ? <button type="button" class="lnk" data-open="contact">Contactez la boutique</button>.</p>
+  </div>
+</div>
+
+<div class="panel ipanel wide" id="pEssayage" role="dialog" aria-modal="true" aria-labelledby="tEss">
+  <button class="x" type="button" aria-label="Fermer"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+  <div class="ip-body">
+    <div class="eyebrow">Madame Bourguiba</div>
+    <h2 id="tEss">Rendez-vous d'essayage.</h2>
+    <p class="lead">Venez essayer vos robes en boutique. Choisissez un jour et une heure : la boutique vous appelle pour confirmer.</p>
+    <div class="ess">
+      <div>
+        <div class="fs">Le jour</div>
+        <div class="cal ecal">
+          <div class="cal-h"><button type="button" class="e-prev" aria-label="Mois précédent">‹</button><b class="e-m"></b><button type="button" class="e-next" aria-label="Mois suivant">›</button></div>
+          <div class="cal-w"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+          <div class="cal-g e-g"></div>
+        </div>
+      </div>
+      <div>
+        <div class="fs">L'heure</div>
+        <div class="slots"><p class="small">Choisissez d'abord un jour.</p></div>
+        <div class="fs">Robes à essayer <span class="opt">(facultatif)</span></div>
+        <div class="epick"></div>
+      </div>
+    </div>
+    <div class="form eform">
+      <div class="fs">Vos coordonnées</div>
+      <input class="e-name" type="text" autocomplete="name" placeholder="Nom et prénom" maxlength="80">
+      <input class="e-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Téléphone (ex. 22 123 456)" maxlength="20">
+      <textarea class="e-note" rows="2" maxlength="300" placeholder="Date du mariage, questions… (facultatif)"></textarea>
+      <label class="consent"><input type="checkbox" class="e-ok"><span>J'accepte l'utilisation de mes coordonnées pour organiser ce rendez-vous (<a href="confidentialite.html" target="_blank" rel="noopener">confidentialité</a>).</span></label>
+    </div>
+  </div>
+  <div class="info-foot">
+    <div class="sum"><div class="when e-when"></div><div class="hint e-hint">Choisissez un jour et une heure.</div></div>
+    <button class="put e-put" type="button">Demander ce rendez-vous</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="catalogue.js"></script>
+<script src="db.js"></script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const root = document.documentElement;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NOHOVER = matchMedia('(hover: none)').matches;
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+
+const px = (url, w, q = 85) => `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(url)}&w=${w}&q=${q}`;
+const CDN = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+const SRC = {
+  plate: CDN + 'hf_20261114_132815_809092cb-b72d-4f4f-b41c-c1d24681acef.png',
+  rail: CDN + 'hf_20261114_132917_2cb0e896-2d1e-4f5b-a87a-dfee64cda3d0.png',
+  bag: CDN + 'hf_20261114_134055_faa0ec42-af98-4a01-80bc-75e40bdfc913.png',
+  frontW: CDN + 'hf_20261114_132814_4a2e9efb-446a-436a-b8ae-acb9fa4959b8.png',
+  frontC: CDN + 'hf_20261114_134057_ddd9f637-f6ca-4795-a12f-431d48a5db96.png',
+  sideW: CDN + 'hf_20261114_142625_d5ac8927-7f44-44ea-8f4f-5f2f0ca3229b.png',
+  sideC: CDN + 'hf_20261114_142706_368ff44a-f116-4ce4-9dd5-39f17c18c484.png',
+  model: CDN + 'hf_20261114_132918_bcc5f03d-708a-463b-9f37-f300600b9c7a.png',
+  model2: CDN + 'hf_20261114_135549_9e069d90-0840-4913-b437-ab66267d0c68.png'
+};
+const SW = innerWidth < 820 ? 2400 : 3504;
+const U = {
+  plate: px(SRC.plate, 2048), rail: px(SRC.rail, 2048), bag: px(SRC.bag, 2048),
+  frontW: px(SRC.frontW, SW, 92), frontC: px(SRC.frontC, SW, 92),
+  sideW: px(SRC.sideW, SW, 92), sideC: px(SRC.sideC, SW, 92),
+  model: px(SRC.model, 3504), model2: px(SRC.model2, 2048)
+};
+
+const FRONT = [[145,43,381,1091,326],[746,42,327,835,904],[1328,42,291,1026,1470],[1877,43,297,1073,2019],[2454,43,281,1093,2582],[3006,42,335,1066,3167],[181,1202,310,849,334],[638,1203,540,1043,906],[1328,1202,295,1046,1470],[1890,1202,279,1062,2023],[2436,1191,317,1056,2531],[2993,1172,349,1093,3164]];
+const SIDE = [[231,56,264,1056,368],[808,54,221,844,915],[1368,54,215,1025,1462],[1925,54,242,1047,2049],[2489,55,227,1048,2595],[3038,54,261,1111,3157],[238,1194,243,913,363],[707,1190,425,1042,917],[1346,1192,243,1034,1464],[1926,1191,232,1038,2038],[2467,1193,268,1040,2597],[3007,1174,312,1074,3170]];
+const FROW = [42,1202], SROW = [54,1192];
+const S = .44, HOOK_Y = 291, RAIL_L = 347, RAIL_W = 970, FLOOR = 838;
+
+// prix = location 4 jours
+const D = [
+ ['Golden Hour',45,'Satin pêche',"Un slip dress pêche liquide qui s'étale à l'ourlet. Col bénitier, coupe en biais, pensée pour les longs dîners.","Satin épais à légère traîne sirène. Taille normalement ; la coupe en biais effleure le corps."],
+ ['Pearl Drop',35,'Rose coquillage',"Une mini rose coquillage aux bretelles de perles et à l'ourlet perlé qui attrape chaque lumière.","Satin et perles de verre enfilées. Ajustée ; prenez la taille au-dessus pour plus d'aisance."],
+ ['Champagne Toast',39,'Champagne',"Un satin champagne froncé d'un côté : la robe tombe comme une coupe qu'on vient de servir.","Satin froncé sur le côté. Taille normalement ; les fronces donnent un peu de souplesse."],
+ ['First Light',42,'Blanc nacré',"Un slip blanc nacré au décolleté perlé. Discret le jour, lumineux la nuit.","Satin soyeux, bretelles perlées. Taille normalement ; légèrement doublée."],
+ ['Rose Bloom',49,'Vieux rose',"Un satin vieux rose drapé sur la hanche, fini d'une rosette nouée main.","Satin à ourlet drapé asymétrique. Ajustée ; prenez la taille au-dessus entre deux tailles."],
+ ['Velvet Hour',38,'Mauve taupe',"Un slip mauve taupe à col bénitier, d'une longue ligne fluide de la bretelle à l'ourlet.","Satin lavé, coupe en biais. Taille normalement, tombé décontracté."],
+ ['Lace Whisper',32,'Dentelle ivoire',"Une mini en dentelle ivoire à l'ourlet festonné, pour les garden-parties et le gâteau tardif.","Dentelle cordonnet sur doublure douce. Taille normalement."],
+ ['Tutu Dream',59,'Tulle rose poudré',"Un bustier corseté sur des nuages de tulle rose poudré. La pièce la plus spectaculaire du portant.","Bustier en satin baleiné, cinq couches de tulle. Choisissez selon votre tour de poitrine."],
+ ['Moonbeam',40,'Ivoire doré',"Un slip ivoire chaud aux bretelles de perles, au fini brillant comme un clair de lune.","Satin à encolure perlée. Taille normalement ; légèrement doublée."],
+ ['Petal Pull',44,'Rose',"Un satin rose froncé sur un côté, avec une rosette douce sur la hanche.","Satin froncé sur le côté. Ajustée ; prenez la taille au-dessus pour plus d'aisance."],
+ ['Lilac Haze',36,'Lilas pâle',"Un slip lilas pâle qui paraît rose à la bougie et argenté à l'aube.","Satin fluide, coupe en biais. Taille normalement."],
+ ['Garden Party',34,'Fleuri crème',"Un slip crème imprimé de petites fleurs rose poudré, à bretelles nouées.","Satin imprimé à liens réglables. Taille normalement."]
+];
+const OWN = window.PERLE_ROBES;   // catalogue.js
+const CATS = window.PERLE_CATS;
+let CAT = 'mariage';
+const N_SHEET = FRONT.length;
+OWN.forEach(o => D.push(o.d));
+const own = i => i >= N_SHEET ? OWN[i - N_SHEET] : null;
+// ordre sur le portant : uniquement vos robes. Les robes de démonstration (planches
+// FRONT/SIDE) ne sont plus affichées ; passez DEMO à true pour les remettre à la suite.
+const DEMO = false;
+const ORDER = [...OWN.map((_, k) => N_SHEET + k), ...(DEMO ? FRONT.map((_, i) => i) : [])];
+const WT = i => own(i) ? (own(i).slot || 1) : 1;
+const FW = [], FH = [];
+const eur = p => `${p} DT`;  // dinars tunisiens
+const inCat = i => !own(i) || own(i).cat === CAT;
+const IDLE = [CATS[CAT].idle, NOHOVER ? 'Touchez pour parcourir. Touchez encore pour la voir portée.' : 'Survolez pour parcourir. Cliquez pour la voir portée.'];
+
+// ---------- elements ----------
+const stage = $('.stage'), hero = $('.hero'), rack = $('.rack'), track = $('.track');
+const dressBox = $('.dresses'), hitBox = $('.hits'), sticker = $('.sticker'), bagBtn = $('.bag'), badge = $('.badge');
+const pill = $('.pill'), pillCnt = $('.pill .cnt'), cap = $('.cap'), l1 = $('.cap .l1'), l2 = $('.cap .l2'), toast = $('.toast');
+const scrim = $('.scrim'), pdp = $('.pdp'), bagp = $('.bagp');
+document.querySelectorAll('.plate').forEach(i => i.src = U.plate);
+$('.rail').src = U.rail; $('.bag img').src = 'robes/sac.webp';  // sac au nom de la boutique
+if (DEMO) {
+  root.style.setProperty('--sheet', `url("${U.frontC}")`);
+  root.style.setProperty('--side', `url("${U.sideC}")`);
+}
+
+// ---------- build dresses ----------
+function art(cls, b, rowTop) {
+  const [x, y, w, h, hx] = b, el = document.createElement('div');
+  el.className = 'art ' + cls;
+  Object.assign(el.style, {
+    left: -(hx - x) * S + 'px', top: (y - rowTop) * S + 'px', width: w * S + 'px', height: h * S + 'px',
+    backgroundSize: `${3504 * S}px ${2336 * S}px`, backgroundPosition: `${-x * S}px ${-y * S}px`,
+    transformOrigin: `${(hx - x) * S}px ${-(y - rowTop) * S}px`
+  });
+  return el;
+}
+// side : vue de trois-quarts (facultative) ; sans elle, la vue de face sert au repos
+function ownArt(cls, o) {
+  const img = (cls === 'side' && o.side) ? o.side : o;
+  const s = o.len / img.h, el = document.createElement('div');
+  el.className = 'art ' + cls;
+  Object.assign(el.style, {
+    left: -img.hook * s + 'px', top: '0px', width: img.w * s + 'px', height: o.len + 'px',
+    backgroundImage: `url("${img.src}")`, backgroundSize: '100% 100%', transformOrigin: `${img.hook * s}px 0px`
+  });
+  return el;
+}
+const dresses = [], hits = [], K = [], cx = [];
+const bagged = new Set();
+ORDER.forEach((i, pos) => {
+  const d = document.createElement('div'), o = own(i);
+  d.className = 'dress';
+  d.style.zIndex = pos + 1;
+  if (o) {
+    FW[i] = o.w * o.len / o.h; FH[i] = o.len;
+    if (!o.side) d.style.setProperty('--rest', 'scaleX(.62)');
+    d.append(ownArt('side', o), ownArt('front', o));
+  } else {
+    const row = i < 6 ? 0 : 1;
+    FW[i] = FRONT[i][2] * S; FH[i] = FRONT[i][3] * S;
+    d.append(art('side', SIDE[i], SROW[row]), art('front', FRONT[i], FROW[row]));
+  }
+  K[i] = Math.min(1.42, (FLOOR - HOOK_Y) / FH[i]);
+  d.style.setProperty('--k', K[i]);
+  dressBox.append(d); dresses[i] = d;
+  const b = document.createElement('button');
+  b.className = 'hit'; b.type = 'button';
+  b.setAttribute('aria-label', `${D[i][0]}, ${D[i][2]}, ${eur(D[i][1])} la location`);
+  hitBox.append(b); hits[i] = b;
+});
+
+// ---------- slots ----------
+let cur = -1;
+function place() {
+  const list = ORDER.filter(i => !bagged.has(i) && inCat(i));
+  const n = list.length;
+  hits.forEach((h, i) => h.style.display = (bagged.has(i) || !inCat(i)) ? 'none' : '');
+  dresses.forEach((d, i) => d && d.classList.toggle('off', !inCat(i)));
+  if (!n) return;
+  // créneaux proportionnels au poids de chaque robe, serrés (PACK px par unité de poids)
+  // et centrés sur le portant ; la robe survolée prend G et écarte ses voisines
+  const PACK = 60;
+  const wall = list.reduce((a, i) => a + WT(i), 0);
+  let s = Math.min(RAIL_W, wall * PACK) / wall;       // px par unité de poids
+  let G = 0, total = wall * s;
+  if (cur >= 0 && list.includes(cur) && n > 1) {
+    G = Math.min(FW[cur] * K[cur] * .8 + 28, RAIL_W * .42);
+    total = total - WT(cur) * s + G;
+    if (total > RAIL_W) { s = (RAIL_W - G) / (wall - WT(cur)); total = RAIL_W; }
+  }
+  let x = RAIL_L + (RAIL_W - total) / 2;
+  list.forEach(i => {
+    const w = (G && i === cur) ? G : WT(i) * s;
+    cx[i] = x + w / 2;
+    dresses[i].style.left = cx[i] + 'px';
+    hits[i].style.left = x + 'px'; hits[i].style.width = w + 'px';
+    x += w;
+  });
+}
+
+// ---------- catégories ----------
+const catBox = document.createElement('div');
+catBox.className = 'cats'; catBox.setAttribute('role', 'tablist');
+Object.entries(CATS).forEach(([key, c]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = c.label; b.dataset.cat = key;
+  b.setAttribute('role', 'tab');
+  b.addEventListener('click', () => setCat(key));
+  catBox.append(b);
+});
+function paintCats() {
+  catBox.querySelectorAll('button').forEach(b => {
+    const on = b.dataset.cat === CAT;
+    b.classList.toggle('act', on); b.setAttribute('aria-selected', on);
+  });
+}
+function setCat(key) {
+  if (key === CAT) return;
+  setHover(-1);
+  CAT = key; IDLE[0] = CATS[key].idle; paintCats();
+  // les robes qui apparaissent se placent sans glisser, puis apparaissent en fondu
+  dresses.forEach(d => d && d.classList.add('notr'));
+  place();
+  dresses.forEach(d => d && d.offsetWidth);
+  requestAnimationFrame(() => dresses.forEach(d => d && d.classList.remove('notr')));
+  setCap(...IDLE);
+}
+paintCats();
+
+// ---------- caption ----------
+let capT;
+function setCap(a, b) {
+  cap.classList.add('swap'); clearTimeout(capT);
+  capT = setTimeout(() => { l1.textContent = a; l2.textContent = b; cap.classList.remove('swap'); }, 110);
+}
+let toastT;
+function showToast(t) {
+  toast.textContent = t; toast.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+// ---------- hover ----------
+function setHover(i) {
+  if (i === cur) return;
+  if (cur >= 0) dresses[cur].classList.remove('on');
+  cur = i;
+  place();
+  if (i < 0) { sticker.classList.remove('show'); setCap(...IDLE); return; }
+  dresses[i].classList.add('on');
+  sticker.style.left = cx[i] + 'px';
+  sticker.style.top = (HOOK_Y + FH[i] * K[i] - 18) + 'px';
+  sticker.classList.add('show');
+  setCap(`${D[i][0]} · ${eur(D[i][1])}`, `${D[i][2]} / XS – XL · location à la journée`);
+}
+let lastPT = 'mouse';
+hits.forEach((b, i) => {
+  b.addEventListener('pointerdown', e => lastPT = e.pointerType);
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setHover(i); });
+  b.addEventListener('focus', () => setHover(i));
+  b.addEventListener('click', e => {
+    const pt = e.pointerType || (e.detail ? lastPT : 'mouse');
+    if ((pt === 'touch' || pt === 'pen') && cur !== i) { setHover(i); return; }
+    openPdp(i);
+  });
+});
+hitBox.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setHover(-1); });
+sticker.addEventListener('click', () => { if (cur >= 0) openPdp(cur); });
+
+// ---------- layout ----------
+let u = 1, mobile = false;
+function layout() {
+  const W = innerWidth, H = innerHeight;
+  mobile = W < 820;
+  // les boutons de catégorie : dans la scène sur ordinateur, sous le texte sur téléphone
+  const catHome = mobile ? $('.copy') : stage;
+  if (catBox.parentNode !== catHome) catHome.append(catBox);
+  if (!mobile) {
+    const cover = Math.max(W / 1440, H / 900);
+    u = (900 * cover - H > 24 * cover) ? H / 888 : cover;
+    const ox = (W - 1440 * u) / 2, oy = (H - 900 * u) * .4;
+    stage.style.transform = `translate(${ox}px,${oy}px) scale(${u})`;
+    track.style.width = track.style.height = rack.style.height = '';
+    const n = Math.min(1.35, Math.max(.72, Math.min(W / 1440, H / 900)));
+    root.style.setProperty('--n', n);
+    root.style.setProperty('--nx', Math.max(ox, 0) + 'px');
+    cap.style.left = (ox + 839 * u) + 'px';
+    cap.style.top = Math.min(oy + 800 * u, H - 96 * u) + 'px';
+    cap.style.transform = `translate(-50%,0) scale(${u})`;
+  } else {
+    const h0 = Math.min(H * .64, 560);
+    u = Math.max(h0 / 684, W / 1148);
+    rack.style.height = 684 * u + 'px';
+    track.style.width = 1440 * u + 'px'; track.style.height = 684 * u + 'px';
+    stage.style.transform = `translate(0,${-200 * u}px) scale(${u})`;
+    cap.style.transform = '';
+  }
+  if (pdp.classList.contains('on') && pdpI >= 0) sizePhoto();
+}
+addEventListener('resize', layout);
+layout();
+if (mobile) rack.scrollLeft = 292 * u;
+
+// ---------- product window ----------
+const SIZES = ['XS','S','M','L','XL'];
+let pdpI = -1, size = 'M', lastFocus = null;
+const chips = $('.chips', pdp);
+SIZES.forEach(s => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = s;
+  b.addEventListener('click', () => { size = size === s ? null : s; paintSizes(); paintHint(); });
+  chips.append(b);
+});
+function paintSizes() {
+  [...chips.children].forEach(b => b.classList.toggle('sel', b.textContent === size));
+  $('.hint', pdp).classList.remove('err');
+}
+function setView(v) {
+  pdp.querySelectorAll('.tog button').forEach(b => b.classList.toggle('act', b.dataset.v === v));
+  $('.vm', pdp).classList.toggle('hide', v !== 'm');
+  $('.vh', pdp).classList.toggle('hide', v !== 'h');
+}
+pdp.querySelectorAll('.tog button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+function sizePhoto() {
+  const ph = $('.ph', pdp), r = ph.getBoundingClientRect(), m = $('.model', pdp), i = pdpI, o = own(i);
+  const hg = $('.hanger', pdp);
+  if (o) {
+    const p = o.photos[photoIdx];
+    Object.assign(m.style, { width: '100%', backgroundImage: p ? `url("${p}")` : 'none', backgroundSize: 'cover', backgroundPosition: '50% 20%' });
+    const t = Math.min(.8 * r.width / o.w, .8 * r.height / o.h);
+    Object.assign(hg.style, { width: o.w * t + 'px', height: o.h * t + 'px', backgroundImage: `url("${o.src}")`, backgroundSize: '100% 100%', backgroundPosition: '0 0' });
+    return;
+  }
+  hg.style.backgroundImage = '';
+  if (i === 1 || i === 6) {
+    const s = r.height / 2048, c = i === 1 ? 0 : 1;
+    Object.assign(m.style, { width: 1024 * s + 'px', backgroundImage: `url("${U.model2}")`, backgroundSize: `${2048 * s}px ${2048 * s}px`, backgroundPosition: `${-c * 1024 * s}px 0` });
+  } else {
+    const s = r.height / 1168, col = i % 6, row = i < 6 ? 0 : 1;
+    Object.assign(m.style, { width: 584 * s + 'px', backgroundImage: `url("${U.model}")`, backgroundSize: `${3504 * s}px ${2336 * s}px`, backgroundPosition: `${-col * 584 * s}px ${-row * 1168 * s}px` });
+  }
+  const [x, y, w, h] = FRONT[i], t = Math.min(.8 * r.width / w, .8 * r.height / h);
+  Object.assign(hg.style, { width: w * t + 'px', height: h * t + 'px', backgroundSize: `${3504 * t}px ${2336 * t}px`, backgroundPosition: `${-x * t}px ${-y * t}px` });
+}
+// ---------- galerie ----------
+let photoIdx = 0;
+function paintGallery() {
+  const o = own(pdpI), n = o ? o.photos.length : 1, vm = $('.vm', pdp), dots = $('.gdots', pdp);
+  vm.classList.toggle('single', n < 2);
+  dots.innerHTML = '';
+  for (let k = 0; k < n; k++) { const d = document.createElement('i'); d.classList.toggle('on', k === photoIdx); dots.append(d); }
+}
+function showPhoto(k) {
+  const o = own(pdpI); if (!o || o.photos.length < 2) return;
+  const n = o.photos.length; photoIdx = (k + n) % n;
+  const m = $('.model', pdp);
+  m.classList.add('fade');
+  setTimeout(() => { sizePhoto(); paintGallery(); m.classList.remove('fade'); }, RM ? 0 : 160);
+}
+$('.gnav.prev', pdp).addEventListener('click', () => showPhoto(photoIdx - 1));
+$('.gnav.next', pdp).addEventListener('click', () => showPhoto(photoIdx + 1));
+// glisser du doigt sur la photo (téléphone)
+let swipeX = null;
+$('.vm', pdp).addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') swipeX = e.clientX; });
+$('.vm', pdp).addEventListener('pointerup', e => {
+  if (swipeX === null) return;
+  const dx = e.clientX - swipeX; swipeX = null;
+  if (Math.abs(dx) > 40) showPhoto(photoIdx + (dx < 0 ? 1 : -1));
+});
+addEventListener('keydown', e => {
+  if (!pdp.classList.contains('on') || $('.vm', pdp).classList.contains('hide')) return;
+  if (e.key === 'ArrowLeft') showPhoto(photoIdx - 1);
+  if (e.key === 'ArrowRight') showPhoto(photoIdx + 1);
+});
+
+function openOverlay(p) {
+  lastFocus = document.activeElement;
+  document.body.classList.add('dim'); scrim.classList.add('on'); p.classList.add('on');
+  $('.x', p).focus({ preventScroll: true });
+}
+function closeAll(restore = true) {
+  document.body.classList.remove('dim'); scrim.classList.remove('on');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on', 'stack'));
+  if (restore && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+function openPdp(i) {
+  if (bagged.has(i)) return;
+  bagp.classList.remove('on');
+  pdpI = i;
+  const [name, price, col, desc, fit] = D[i];
+  $('#pdpName').textContent = name;
+  $('.pr', pdp).innerHTML = `${price} DT <small>· location pour ${DUR}, pressing inclus</small>`;
+  $('.ds', pdp).textContent = desc;
+  $('.fit p', pdp).textContent = fit;
+  $('.fit', pdp).open = false;
+  $('.ph', pdp).classList.toggle('alt', i === 1 || i === 6);
+  size = 'M'; paintSizes(); setView('m');
+  photoIdx = 0; paintGallery();
+  const o = own(i);
+  resetBooking(o);
+  if (o) o.photos.slice(1).forEach(s => { const im = new Image(); im.src = s; });  // précharge les suivantes
+  openOverlay(pdp);
+  sizePhoto();
+}
+pdp.querySelector('.x').addEventListener('click', () => closeAll());
+bagp.querySelector('.x').addEventListener('click', () => closeAll());
+scrim.addEventListener('click', () => closeAll());
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !scrim.classList.contains('on')) return;
+  const top = document.querySelector('.panel.stack.on');
+  if (top) closePanel(top); else closeAll();
+});
+
+// ---------- calendrier de réservation ----------
+const DB = window.PerleDB, DT = DB.date, DAYS = (window.PERLE_CONFIG || {}).rentalDays || 1;
+const DUR = DAYS === 1 ? 'la journée' : `${DAYS} jours`;
+let calMonth = null, selStart = null, busy = [], step = 1;
+const fmt = (s, o) => DT.parse(s).toLocaleDateString('fr-FR', o);
+const endOf = s => DT.addDays(s, DAYS - 1);
+const isBusy = d => busy.some(b => d >= b.start_date && d <= b.end_date);
+const canStart = s => s >= DT.today() && !busy.some(b => DT.overlaps(s, endOf(s), b.start_date, b.end_date));
+function paintCal() {
+  const g = $('.cal-g', pdp); g.innerHTML = '';
+  const y = calMonth.getFullYear(), m = calMonth.getMonth();
+  $('.cal-m', pdp).textContent = calMonth.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  const now = new Date();
+  $('.cal-prev', pdp).disabled = y < now.getFullYear() || (y === now.getFullYear() && m <= now.getMonth());
+  const lead = (new Date(y, m, 1).getDay() + 6) % 7, nDays = new Date(y, m + 1, 0).getDate();
+  for (let k = 0; k < lead; k++) g.append(document.createElement('span'));
+  const selEnd = selStart && endOf(selStart);
+  for (let day = 1; day <= nDays; day++) {
+    const s = DT.iso(new Date(y, m, day)), b = document.createElement('button');
+    b.type = 'button'; b.textContent = day; b.dataset.d = s;
+    if (s === DT.today()) b.classList.add('today');
+    if (isBusy(s)) { b.classList.add('busy'); b.setAttribute('aria-disabled', 'true'); b.title = 'Cette robe est déjà réservée ce jour-là'; }
+    else if (!canStart(s)) b.disabled = true;
+    if (selStart && s >= selStart && s <= selEnd) b.classList.add(s === selStart ? 's0' : s === selEnd ? 's1' : 'in');
+    g.append(b);
+  }
+  const long = { weekday: 'long', day: 'numeric', month: 'long' };
+  $('.when', pdp).textContent = !selStart ? ''
+    : DAYS === 1 ? `Le ${fmt(selStart, long)}`
+    : `Du ${fmt(selStart, long)} au ${fmt(selEnd, long)}`;
+}
+$('.cal-g', pdp).addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const hint = $('.hint', pdp);
+  if (b.classList.contains('busy')) {           // ce jour-là, la robe est déjà prise
+    hint.textContent = `${D[pdpI][0]} est déjà réservée le ${fmt(b.dataset.d, { weekday: 'long', day: 'numeric', month: 'long' })}. Choisissez un autre jour.`;
+    hint.classList.add('err');
+    b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    return;
+  }
+  selStart = b.dataset.d; hint.classList.remove('err'); paintCal(); paintHint();
+});
+$('.cal-prev', pdp).addEventListener('click', () => { calMonth.setMonth(calMonth.getMonth() - 1); paintCal(); });
+$('.cal-next', pdp).addEventListener('click', () => { calMonth.setMonth(calMonth.getMonth() + 1); paintCal(); });
+async function loadBusy(o) {
+  const cal = $('.cal', pdp); cal.classList.add('loading'); busy = [];
+  try { busy = (await DB.booked()).filter(b => b.dress_id === o.id); }
+  catch (err) { $('.hint', pdp).textContent = 'Impossible de charger les disponibilités. Réessayez.'; }
+  if (own(pdpI) === o) { cal.classList.remove('loading'); paintCal(); }
+}
+function paintHint() {
+  const h = $('.hint', pdp);
+  h.textContent = step === 2 ? 'Laissez vos coordonnées : la boutique vous appelle pour confirmer.'
+    : !selStart ? 'Choisissez un jour et une taille.' : !size ? 'Choisissez une taille.'
+    : `Taille ${size}${accSel.size ? ' · ' + accNames().join(', ') : ''} · Total ${eur(totalNow())} pour ${DUR}, pressing inclus.`;
+}
+function resetBooking(o) {
+  selStart = null; step = 1;
+  const t = new Date(); calMonth = new Date(t.getFullYear(), t.getMonth(), 1);
+  $('.form', pdp).hidden = true;
+  pdp.querySelectorAll('.form input, .form textarea').forEach(f => { f.classList.remove('bad'); });
+  $('.f-note', pdp).value = ''; $('.f-ok', pdp).checked = false; $('.consent', pdp).classList.remove('bad');
+  accSel.clear(); paintAcc();
+  const put = $('.put', pdp); put.textContent = 'Réserver'; put.classList.remove('done'); put.disabled = false;
+  paintCal(); paintHint();
+  if (o) loadBusy(o);
+}
+
+// ---------- envoyer la demande ----------
+const MINE = 'perle-mes-demandes';
+const mine = () => { try { return JSON.parse(localStorage.getItem(MINE) || '[]'); } catch { return []; } };
+$('.put', pdp).addEventListener('click', async () => {
+  const i = pdpI, o = own(i), put = $('.put', pdp), hint = $('.hint', pdp);
+  if (!selStart || !size) { paintHint(); hint.classList.add('err'); return; }
+  if (step === 1) {                       // étape 1 → afficher le formulaire
+    step = 2; $('.form', pdp).hidden = false; put.textContent = 'Envoyer la demande'; paintHint();
+    const saved = mine().slice(-1)[0];
+    if (saved && !$('.f-name', pdp).value) { $('.f-name', pdp).value = saved.client_name || ''; $('.f-phone', pdp).value = saved.phone || ''; }
+    $('.f-name', pdp).focus(); return;
+  }
+  const name = $('.f-name', pdp), phone = $('.f-phone', pdp);
+  const okName = name.value.trim().length >= 2, okPhone = phone.value.replace(/\D/g, '').length >= 8;
+  name.classList.toggle('bad', !okName); phone.classList.toggle('bad', !okPhone);
+  if (!okName || !okPhone) { hint.textContent = 'Indiquez votre nom et un numéro de téléphone valide.'; hint.classList.add('err'); return; }
+  const okC = $('.f-ok', pdp).checked; $('.consent', pdp).classList.toggle('bad', !okC);
+  if (!okC) { hint.textContent = 'Cochez la case pour accepter les conditions de location.'; hint.classList.add('err'); return; }
+  const row = { dress_id: o.id, dress_name: D[i][0], start_date: selStart, end_date: endOf(selStart), size,
+                client_name: name.value.trim(), phone: phone.value.trim(), note: $('.f-note', pdp).value.trim() || null,
+                accessoires: accSel.size ? accNames().join(', ') : null, total: totalNow() };
+  put.disabled = true; put.textContent = 'Envoi…'; hint.classList.remove('err');
+  const res = await DB.reserve(row);
+  if (!res.ok) {
+    put.disabled = false; put.textContent = 'Envoyer la demande';
+    hint.textContent = res.error; hint.classList.add('err');
+    loadBusy(o); return;
+  }
+  localStorage.setItem(MINE, JSON.stringify([...mine(), { ...row, price: row.total, sent: new Date().toISOString() }]));
+  put.textContent = 'Demande envoyée ✓'; put.classList.add('done');
+  setTimeout(() => { closeAll(false); fly(i); }, 600);
+});
+function updateCounts() {
+  const n = mine().filter(r => r.end_date >= DT.today()).length + mineR().filter(r => r.day >= DT.today()).length;
+  badge.textContent = pillCnt.textContent = n;
+}
+function landed(i) {
+  if (!RM) {
+    bagBtn.animate([
+      { transform: 'translateY(0) scale(1,1)' },
+      { transform: 'translateY(4px) scale(1.05,.95)', offset: .35 },
+      { transform: 'translateY(-2px) scale(.98,1.02)', offset: .7 },
+      { transform: 'none' }
+    ], { duration: 420, easing: 'ease-out' });
+  }
+  const d = dresses[i];
+  d.classList.add('notr', 'gone');
+  d.classList.remove('flying');
+  if (cur === i) { d.classList.remove('on'); cur = -1; sticker.classList.remove('show'); setCap(...IDLE); }
+  d.getAnimations().forEach(a => a.cancel());
+  requestAnimationFrame(() => requestAnimationFrame(() => d.classList.remove('notr')));
+  hitBox.classList.remove('off');
+  // en location, la robe reste sur le portant (d'autres dates sont libres) : elle réapparaît en fondu
+  setTimeout(() => d.classList.remove('gone'), 500);
+  place();
+  updateCounts();
+  if (!RM) badge.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 380, easing: EASE });
+  showToast(`Demande envoyée pour ${D[i][0]}.`);
+}
+function fly(i) {
+  hitBox.classList.add('off');
+  if (RM) { landed(i); return; }
+  setHover(i);
+  sticker.classList.remove('show');
+  if (mobile) rack.scrollTo({ left: 0, behavior: 'smooth' });
+  const d = dresses[i];
+  const dx = 186 - cx[i], dy = 712 - HOOK_Y - FH[i] * K[i] * .16 * .55;
+  const a = d.animate([
+    { transform: 'translate(0,0) scale(1)' },
+    { transform: `translate(${.06 * dx}px,-34px) scale(.92)`, offset: .2 },
+    { transform: `translate(${.45 * dx}px,${.2 * dy}px) scale(.6)`, offset: .48 },
+    { transform: `translate(${.85 * dx}px,${.72 * dy}px) scale(.3)`, offset: .76 },
+    { transform: `translate(${dx}px,${dy}px) scale(.16)`, offset: .9 },
+    { transform: `translate(${dx}px,${dy + 46}px) scale(.144)` }
+  ], { delay: 420, duration: 820, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' });
+  setTimeout(() => d.classList.add('flying'), 420 + 820 * .55);
+  a.onfinish = () => landed(i);
+}
+
+// ---------- bag panel ----------
+const ST = {
+  en_attente: ['wait', 'En attente de confirmation par la boutique'],
+  confirmee:  ['ok',   'Confirmée par la boutique ✓'],
+  annulee:    ['off',  'Annulée par la boutique'],
+  null:       ['wait', 'Demande envoyée']
+};
+const STR = {                                           // statuts des rendez-vous d'essayage
+  en_attente: ['wait', 'En attente de confirmation'], confirme: ['ok', 'Confirmé par la boutique ✓'],
+  annule: ['off', 'Annulé par la boutique'], null: ['wait', 'Demande envoyée']
+};
+const waLink = msg => BQ.whatsapp ? `https://wa.me/${BQ.whatsapp}?text=${encodeURIComponent(msg)}` : `https://ig.me/m/${BQ.instagram}`;
+async function renderBag() {
+  const rows = $('.rows', bagp); rows.innerHTML = '';
+  const list = mine().filter(r => r.end_date >= DT.today());
+  const rdv = mineR().filter(r => r.day >= DT.today());
+  if (!list.length && !rdv.length) {
+    rows.innerHTML = '<p class="empty">Aucune demande pour l\'instant. Choisissez une robe sur le portant, ou prenez rendez-vous pour un essayage.</p>';
+    $('.tot b', bagp).textContent = eur(0); return;
+  }
+  const mk = (thumbHtml, name, line, msg) => {
+    const r = document.createElement('div'); r.className = 'row';
+    r.innerHTML = `${thumbHtml}<div><div class="nm"></div><div class="cl"></div><div class="st wait">Vérification…</div>` +
+      `<a class="wa-l" target="_blank" rel="noopener">Écrire à la boutique</a></div><div class="p"></div>`;
+    $('.nm', r).textContent = name; $('.cl', r).textContent = line; $('.wa-l', r).href = waLink(msg);
+    return r;
+  };
+  let els = [], elsR = [];
+  if (list.length) {
+    rows.insertAdjacentHTML('beforeend', '<h3>Locations</h3>');
+    els = list.map(rq => {
+      const o = OWN.find(x => x.id === rq.dress_id); if (!o) return null;
+      const t = Math.min(54 / o.w, 70 / o.h);
+      const when = rq.start_date === rq.end_date ? `Le ${fmt(rq.start_date, { weekday: 'short', day: 'numeric', month: 'short' })}`
+        : `Du ${fmt(rq.start_date, { day: 'numeric', month: 'short' })} au ${fmt(rq.end_date, { day: 'numeric', month: 'short' })}`;
+      const r = mk(`<div class="th"><i style="width:${o.w * t}px;height:${o.h * t}px;background-image:url('${o.src}');background-size:100% 100%"></i></div>`,
+        rq.dress_name, `${when} · Taille ${rq.size}${rq.accessoires ? ' · ' + rq.accessoires : ''}`,
+        `Bonjour Madame Bourguiba, j'ai envoyé une demande de location : ${rq.dress_name}, ${when.toLowerCase()}, taille ${rq.size}. Nom : ${rq.client_name}.`);
+      $('.p', r).textContent = eur(rq.price || 0);
+      rows.append(r); return r;
+    });
+  }
+  if (rdv.length) {
+    rows.insertAdjacentHTML('beforeend', '<h3>Essayages</h3>');
+    elsR = rdv.map(rq => {
+      const when = `${fmt(rq.day, { weekday: 'short', day: 'numeric', month: 'short' })} à ${rq.slot.replace(':', 'h')}`;
+      const r = mk('<div class="th rdv"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></div>',
+        'Rendez-vous d\'essayage', `${when}${rq.robes ? ' · ' + rq.robes : ''}`,
+        `Bonjour Madame Bourguiba, j'ai demandé un rendez-vous d'essayage le ${when}. Nom : ${rq.client_name}.`);
+      $('.p', r).textContent = 'Gratuit';
+      rows.append(r); return r;
+    });
+  }
+  // réponse de la boutique
+  let sts = list.map(() => null), stsR = rdv.map(() => null);
+  try { sts = await DB.statuses(list); } catch (e) {}
+  try { stsR = await DB.apptStatuses(rdv); } catch (e) {}
+  let total = 0;
+  list.forEach((rq, k) => {
+    const r = els[k]; if (!r) return;
+    const [cls, txt] = ST[sts[k]] || ST.null;
+    const st = $('.st', r); st.className = 'st ' + cls; st.textContent = txt;
+    r.classList.toggle('cancel', sts[k] === 'annulee');
+    if (sts[k] !== 'annulee') total += rq.price || 0;
+  });
+  rdv.forEach((rq, k) => {
+    const r = elsR[k], [cls, txt] = STR[stsR[k]] || STR.null;
+    const st = $('.st', r); st.className = 'st ' + cls; st.textContent = txt;
+    r.classList.toggle('cancel', stsR[k] === 'annule');
+  });
+  $('.tot b', bagp).textContent = eur(total);
+}
+function openBag() {
+  pdp.classList.remove('on');
+  renderBag();
+  openOverlay(bagp);
+}
+bagBtn.addEventListener('click', openBag);
+pill.addEventListener('click', openBag);
+
+
+// ---------- infos boutique (config.js) ----------
+const CFG = window.PERLE_CONFIG || {}, BQ = CFG.boutique || {}, ESS = CFG.essayage || {};
+const ACC = CFG.accessoires || [], COND = CFG.conditions || [];
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+$('.wa-float').href = waLink('Bonjour Madame Bourguiba, j\'ai une question sur une robe.');
+
+// ---------- panneaux Contact / Conditions / Essayage ----------
+const PANELS = { contact: $('#pContact'), conditions: $('#pConditions'), essayage: $('#pEssayage') };
+function openPanel(k) {
+  const p = PANELS[k]; if (!p) return;
+  const under = [pdp, PANELS.essayage].find(x => x.classList.contains('on') && x !== p);
+  if (k === 'conditions' && under) p.classList.add('stack');     // par-dessus la fiche, sans la fermer
+  else document.querySelectorAll('.panel').forEach(x => x.classList.remove('on', 'stack'));
+  if (k === 'contact') fillContact();
+  if (k === 'essayage') resetEss();
+  openOverlay(p);
+}
+function closePanel(p) {
+  if (p.classList.contains('stack')) { p.classList.remove('on', 'stack'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+  else closeAll();
+}
+Object.values(PANELS).forEach(p => $('.x', p).addEventListener('click', () => closePanel(p)));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-open]'); if (!b) return;
+  e.preventDefault(); toggleMenu(false); openPanel(b.dataset.open);
+});
+// menu (téléphone)
+const menuBtn = $('.menu-btn'), mmenu = $('.mmenu');
+function toggleMenu(on) { mmenu.hidden = !on; menuBtn.setAttribute('aria-expanded', String(on)); }
+menuBtn.addEventListener('click', e => { e.stopPropagation(); toggleMenu(mmenu.hidden); });
+document.addEventListener('click', e => { if (!mmenu.hidden && !e.target.closest('.mmenu')) toggleMenu(false); });
+
+function fillContact() {
+  const p = PANELS.contact;
+  $('.c-addr', p).innerHTML = `${esc(BQ.adresse)}<br>${esc(BQ.ville)}`;
+  $('.c-tel', p).innerHTML = (BQ.telephones || []).map(t => `<a href="tel:+216${t.replace(/\D/g, '')}">${esc(t)}</a>`).join('<br>');
+  $('.c-hours', p).innerHTML = '<table>' + (BQ.horaires || []).map(([d, h]) => `<tr><td>${esc(d)}</td><td>${esc(h)}</td></tr>`).join('') + '</table>';
+  $('.c-wa', p).href = waLink('Bonjour Madame Bourguiba, je souhaite des informations.');
+  $('.c-ig', p).href = `https://www.instagram.com/${BQ.instagram}/`;
+  $('.c-dir', p).href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(BQ.carte || BQ.adresse || '')}`;
+  const map = $('.c-map', p), src = `https://www.google.com/maps?q=${encodeURIComponent(BQ.carte || BQ.adresse || '')}&output=embed`;
+  if (map.getAttribute('src') !== src) map.setAttribute('src', src);
+}
+// liens directs : index.html#contact, #conditions, #essayage
+function openFromHash() { const k = location.hash.slice(1); if (PANELS[k]) setTimeout(() => openPanel(k), 400); }
+addEventListener('hashchange', openFromHash); openFromHash();
+$('.cond', PANELS.conditions).innerHTML = COND.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');
+
+// ---------- accessoires dans la fiche robe ----------
+const accSel = new Set();
+const accNames = () => ACC.filter(a => accSel.has(a.id)).map(a => a.nom);
+const totalNow = () => (D[pdpI] ? D[pdpI][1] : 0) + ACC.filter(a => accSel.has(a.id)).reduce((t, a) => t + a.prix, 0);
+function paintAcc() {
+  $('.acc', pdp).innerHTML = ACC.map(a => `<button type="button" data-a="${a.id}" class="${accSel.has(a.id) ? 'sel' : ''}" aria-pressed="${accSel.has(a.id)}">${esc(a.nom)}<small>+${a.prix} ${CFG.currency || 'DT'}</small></button>`).join('');
+}
+$('.acc', pdp).addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  accSel.has(b.dataset.a) ? accSel.delete(b.dataset.a) : accSel.add(b.dataset.a);
+  paintAcc(); paintHint();
+});
+if (!ACC.length) { $('.acc', pdp).previousElementSibling.hidden = true; }
+
+// ---------- rendez-vous d'essayage ----------
+const PE = PANELS.essayage, MINE_R = 'perle-mes-rdv';
+const mineR = () => { try { return JSON.parse(localStorage.getItem(MINE_R) || '[]'); } catch { return []; } };
+let eMonth, eDay = null, eSlot = null, eTaken = [];
+const eRobes = new Set();
+function slotsOf() {
+  const out = [], step = ESS.pas || 60;
+  for (let m = (ESS.debut || 10) * 60; m + step <= (ESS.fin || 19) * 60; m += step)
+    out.push(`${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
+  return out;
+}
+const SLOTS = slotsOf();
+const slotPast = (d, sl) => { if (d !== DT.today()) return false; const n = new Date(), [h, m] = sl.split(':').map(Number); return h * 60 + m <= n.getHours() * 60 + n.getMinutes() + 30; };
+const freeSlots = d => SLOTS.filter(sl => !slotPast(d, sl) && !eTaken.some(t => t.day === d && t.slot === sl));
+const openDay = d => (ESS.jours || [1, 2, 3, 4, 5, 6]).includes(DT.parse(d).getDay());
+function paintEssCal() {
+  const g = $('.e-g', PE); g.innerHTML = '';
+  const y = eMonth.getFullYear(), m = eMonth.getMonth(), now = new Date();
+  $('.e-m', PE).textContent = eMonth.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  $('.e-prev', PE).disabled = y < now.getFullYear() || (y === now.getFullYear() && m <= now.getMonth());
+  const lead = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+  for (let k = 0; k < lead; k++) g.append(document.createElement('span'));
+  for (let day = 1; day <= n; day++) {
+    const d = DT.iso(new Date(y, m, day)), b = document.createElement('button');
+    b.type = 'button'; b.textContent = day; b.dataset.d = d;
+    if (d === DT.today()) b.classList.add('today');
+    if (d < DT.today() || !openDay(d)) { b.disabled = true; if (d >= DT.today()) b.title = 'Boutique fermée ce jour-là'; }
+    else if (!freeSlots(d).length) { b.classList.add('busy'); b.disabled = true; b.title = 'Complet'; }
+    if (d === eDay) b.classList.add('s0');
+    g.append(b);
+  }
+}
+function paintSlots() {
+  const box = $('.slots', PE);
+  if (!eDay) { box.innerHTML = '<p class="small">Choisissez d\'abord un jour.</p>'; return; }
+  const free = freeSlots(eDay);
+  box.innerHTML = SLOTS.map(sl => `<button type="button" data-s="${sl}" ${free.includes(sl) ? '' : 'disabled title="Déjà pris"'} class="${sl === eSlot ? 'sel' : ''}">${sl.replace(':', 'h')}</button>`).join('');
+}
+function paintEssSum() {
+  $('.e-when', PE).textContent = eDay ? `${fmt(eDay, { weekday: 'long', day: 'numeric', month: 'long' })}${eSlot ? ' à ' + eSlot.replace(':', 'h') : ''}` : '';
+  const h = $('.e-hint', PE); h.classList.remove('err');
+  h.textContent = !eDay ? 'Choisissez un jour et une heure.' : !eSlot ? 'Choisissez une heure.'
+    : eRobes.size ? `${eRobes.size} robe${eRobes.size > 1 ? 's' : ''} à essayer · rendez-vous gratuit` : 'Rendez-vous gratuit, environ 1 heure.';
+}
+function paintEPick() {
+  $('.epick', PE).innerHTML = OWN.map(o => `<button type="button" data-id="${o.id}" class="${eRobes.has(o.id) ? 'sel' : ''}" aria-pressed="${eRobes.has(o.id)}">
+    <i style="background-image:url('${o.src}')"></i><span>${esc(o.d[0])}</span></button>`).join('');
+}
+async function resetEss(robeId) {
+  const t = new Date(); eMonth = new Date(t.getFullYear(), t.getMonth(), 1);
+  eDay = null; eSlot = null; eRobes.clear(); if (robeId) eRobes.add(robeId);
+  const last = mine().slice(-1)[0] || mineR().slice(-1)[0];
+  if (last && !$('.e-name', PE).value) { $('.e-name', PE).value = last.client_name || ''; $('.e-phone', PE).value = last.phone || ''; }
+  $('.e-note', PE).value = ''; $('.e-ok', PE).checked = false; $('.consent', PE).classList.remove('bad');
+  PE.querySelectorAll('.eform input').forEach(f => f.classList.remove('bad'));
+  const put = $('.e-put', PE); put.disabled = false; put.classList.remove('done'); put.textContent = 'Demander ce rendez-vous';
+  paintEPick(); paintEssCal(); paintSlots(); paintEssSum();
+  const cal = $('.ecal', PE); cal.classList.add('loading');
+  try { eTaken = await DB.slotsTaken(); } catch (e) { eTaken = []; }
+  cal.classList.remove('loading'); paintEssCal(); paintSlots();
+}
+$('.e-g', PE).addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; eDay = b.dataset.d; eSlot = null; paintEssCal(); paintSlots(); paintEssSum(); });
+$('.e-prev', PE).addEventListener('click', () => { eMonth.setMonth(eMonth.getMonth() - 1); paintEssCal(); });
+$('.e-next', PE).addEventListener('click', () => { eMonth.setMonth(eMonth.getMonth() + 1); paintEssCal(); });
+$('.slots', PE).addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; eSlot = b.dataset.s; paintSlots(); paintEssSum(); });
+$('.epick', PE).addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.dataset.id;
+  if (eRobes.has(id)) eRobes.delete(id);
+  else if (eRobes.size < (ESS.maxRobes || 3)) eRobes.add(id);
+  else { const h = $('.e-hint', PE); h.textContent = `${ESS.maxRobes || 3} robes maximum par rendez-vous.`; h.classList.add('err'); return; }
+  paintEPick(); paintEssSum();
+});
+$('.e-put', PE).addEventListener('click', async () => {
+  const h = $('.e-hint', PE), put = $('.e-put', PE);
+  if (!eDay || !eSlot) { paintEssSum(); h.classList.add('err'); return; }
+  const name = $('.e-name', PE), phone = $('.e-phone', PE);
+  const okN = name.value.trim().length >= 2, okP = phone.value.replace(/\D/g, '').length >= 8, okC = $('.e-ok', PE).checked;
+  name.classList.toggle('bad', !okN); phone.classList.toggle('bad', !okP); $('.consent', PE).classList.toggle('bad', !okC);
+  if (!okN || !okP) { h.textContent = 'Indiquez votre nom et un numéro de téléphone valide.'; h.classList.add('err'); name.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  if (!okC) { h.textContent = 'Cochez la case pour accepter l\'utilisation de vos coordonnées.'; h.classList.add('err'); return; }
+  const row = { day: eDay, slot: eSlot, client_name: name.value.trim(), phone: phone.value.trim(),
+    robes: eRobes.size ? OWN.filter(o => eRobes.has(o.id)).map(o => o.d[0]).join(', ') : null, note: $('.e-note', PE).value.trim() || null };
+  put.disabled = true; put.textContent = 'Envoi…';
+  const res = await DB.bookAppt(row);
+  if (!res.ok) { put.disabled = false; put.textContent = 'Demander ce rendez-vous'; h.textContent = res.error; h.classList.add('err'); eTaken = await DB.slotsTaken(); eSlot = null; paintEssCal(); paintSlots(); return; }
+  localStorage.setItem(MINE_R, JSON.stringify([...mineR(), { ...row, sent: new Date().toISOString() }]));
+  put.textContent = 'Rendez-vous demandé ✓'; put.classList.add('done');
+  updateCounts();
+  showToast(`Essayage demandé le ${fmt(eDay, { weekday: 'long', day: 'numeric', month: 'long' })} à ${eSlot.replace(':', 'h')}.`);
+  setTimeout(() => closeAll(), 900);
+});
+
+// ---------- sheet clean-up ----------
+function loadImg(src) {
+  return new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = src; });
+}
+async function clean(whiteUrl, cutUrl, boxes, pockets) {
+  const [wi, ci] = await Promise.all([loadImg(whiteUrl), loadImg(cutUrl)]);
+  const W = ci.naturalWidth, H = ci.naturalHeight, f = W / 3504;
+  const c1 = document.createElement('canvas'), c2 = document.createElement('canvas');
+  c1.width = c2.width = W; c1.height = c2.height = H;
+  const x1 = c1.getContext('2d', { willReadFrequently: true }), x2 = c2.getContext('2d', { willReadFrequently: true });
+  x1.drawImage(wi, 0, 0, W, H); x2.drawImage(ci, 0, 0, W, H);
+  const wd = x1.getImageData(0, 0, W, H).data, im = x2.getImageData(0, 0, W, H), ad = im.data;
+  const minPix = 250 * f * f;
+  for (const [x, y, w, h] of boxes) {
+    const zx0 = Math.max(0, Math.floor((x - 30) * f)), zx1 = Math.min(W - 1, Math.ceil((x + w + 30) * f));
+    const zy0 = Math.max(0, Math.floor((y - 60) * f)), zy1 = Math.min(H - 1, Math.ceil((y + .34 * h) * f));
+    const zw = zx1 - zx0 + 1, zh = zy1 - zy0 + 1;
+    if (pockets) {
+      const seen = new Uint8Array(zw * zh), stack = [];
+      const isW = (X, Y) => { const p = (Y * W + X) * 4; return wd[p] >= 253 && wd[p + 1] >= 253 && wd[p + 2] >= 253 && ad[p + 3] > 0; };
+      for (let Y = zy0; Y <= zy1; Y++) for (let X = zx0; X <= zx1; X++) {
+        const z = (Y - zy0) * zw + (X - zx0);
+        if (seen[z] || !isW(X, Y)) continue;
+        const comp = []; seen[z] = 1; stack.push(X, Y);
+        while (stack.length) {
+          const cy = stack.pop(), cxx = stack.pop(); comp.push(cxx, cy);
+          for (const [nx, ny] of [[cxx + 1, cy], [cxx - 1, cy], [cxx, cy + 1], [cxx, cy - 1]]) {
+            if (nx < zx0 || nx > zx1 || ny < zy0 || ny > zy1) continue;
+            const nz = (ny - zy0) * zw + (nx - zx0);
+            if (seen[nz] || !isW(nx, ny)) continue;
+            seen[nz] = 1; stack.push(nx, ny);
+          }
+        }
+        if (comp.length / 2 > minPix) for (let k = 0; k < comp.length; k += 2) ad[(comp[k + 1] * W + comp[k]) * 4 + 3] = 0;
+      }
+    }
+    for (let pass = 0; pass < 4; pass++) {
+      for (let Y = zy0; Y <= zy1; Y++) for (let X = zx0; X <= zx1; X++) {
+        const p = (Y * W + X) * 4, a = ad[p + 3];
+        if (!a) continue;
+        const r = wd[p], g = wd[p + 1], b = wd[p + 2], mn = Math.min(r, g, b), mx = Math.max(r, g, b);
+        if (mn < 232 || mx - mn > 16) continue;
+        let z = a < 225;
+        if (!z) z = (X > 0 && !ad[p - 1]) || (X < W - 1 && !ad[p + 7]) || (Y > 0 && !ad[p - W * 4 + 3]) || (Y < H - 1 && !ad[p + W * 4 + 3]);
+        if (z) ad[p + 3] = 0;
+      }
+    }
+  }
+  x2.putImageData(im, 0, 0);
+  return new Promise((res, rej) => c2.toBlob(b => b ? res(URL.createObjectURL(b)) : rej(), 'image/webp', .92));
+}
+
+let ready = false, introStarted = false;
+function showDresses() {
+  if (ready) return; ready = true;
+  dressBox.classList.remove('wait');
+  if (!RM) ORDER.forEach((i, pos) => dresses[i].animate(
+    [{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'translateY(0)' }],
+    { duration: 760, delay: 45 * pos, easing: EASE, fill: 'backwards' }));
+  if (DEMO) [U.model, U.model2].forEach(s => { const im = new Image(); im.src = s; });
+}
+if (DEMO) {
+  Promise.allSettled([
+    clean(U.frontW, U.frontC, FRONT, true).then(u => root.style.setProperty('--sheet', `url("${u}")`)),
+    clean(U.sideW, U.sideC, SIDE, false).then(u => root.style.setProperty('--side', `url("${u}")`))
+  ]).then(r => { r.forEach(x => x.status === 'rejected' && console.warn('Nettoyage planche ignoré', x.reason)); showDresses(); });
+  setTimeout(showDresses, 10000);
+} else {
+  // vos robes : on attend juste que leurs images soient chargées (3 s maximum)
+  Promise.all(OWN.flatMap(o => [o.src, o.side && o.side.src].filter(Boolean)).map(s =>
+    new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = s; })))
+    .then(showDresses);
+  setTimeout(showDresses, 3000);
+}
+
+// ---------- intro ----------
+place();
+function intro() {
+  if (introStarted) return; introStarted = true;
+  root.classList.remove('js-intro');
+  if (RM) return;
+  const A = (el, kf, duration, delay) => el && el.animate(kf, { duration, delay, easing: EASE, fill: 'backwards' });
+  const fadeDown = [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'translateY(0)' }];
+  const up10 = [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }];
+  A($('.logo'), fadeDown, 700, 60);
+  A(pill, fadeDown, 700, 120);
+  A($('.links'), fadeDown, 700, 160);
+  A($('.wa-float'), up10, 800, 900);
+  const lines = mobile ? document.querySelectorAll('.copy .h span') : document.querySelectorAll('.hl span');
+  lines.forEach((s, k) => A(s, [{ opacity: 0, transform: 'translateY(38%)', clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, transform: 'translateY(0)', clipPath: 'inset(0 0 0% 0)' }], 950, 140 + 120 * k));
+  A(mobile ? $('.copy p') : $('.sub'), up10, 900, 380);
+  A(bagBtn, up10, 800, 520);
+  A(cap, [{ opacity: 0 }, { opacity: 1 }], 700, 800);
+}
+l1.textContent = IDLE[0]; l2.textContent = IDLE[1];
+updateCounts();
+requestAnimationFrame(intro);
+setTimeout(() => { root.classList.remove('js-intro'); }, 2600);
+})();
+</script>
+</body>
+</html>
