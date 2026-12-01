@@ -34,7 +34,8 @@ img{display:block}
 
 /* ---------- hero + stage ---------- */
 .hero,.nav{transition:filter .22s var(--ease)}
-body.dim .hero,body.dim .nav{filter:blur(11px) saturate(.96)}
+body.dim .hero,body.dim .nav,body.dim .more{filter:blur(11px) saturate(.96)}
+.more{display:none}
 .hero{position:fixed;inset:0;overflow:hidden}
 .copy{display:none}
 .rack{position:absolute;inset:0}
@@ -47,7 +48,9 @@ body.dim .hero,body.dim .nav{filter:blur(11px) saturate(.96)}
 .hl{position:absolute;left:83.4px;top:122.5px;font:400 94.5px/83px Anton,Impact,sans-serif;text-transform:uppercase;color:var(--ink-2);transform:scaleX(.913);transform-origin:0 0;white-space:nowrap;letter-spacing:0}
 .hl span{display:block}
 .sub{position:absolute;left:443px;top:184.7px;width:232px;font-size:16.3px;line-height:24.5px;color:var(--ink)}
-.credit{position:absolute;right:120px;top:858px;display:flex;gap:14px;font-size:10.5px;color:var(--ink)}
+.credit{position:fixed;left:calc(var(--nx) + 22px);bottom:10px;z-index:20;display:flex;gap:14px;font-size:10.5px;color:var(--ink)}
+body.dim .credit{opacity:0;pointer-events:none}
+.js-intro .credit{opacity:0}
 .credit span{opacity:.8}
 .credit a,.credit button{font-size:10.5px;color:var(--ink);opacity:.8;text-decoration:underline;text-underline-offset:2px}
 .credit a:hover,.credit button:hover{opacity:1;color:#8E5B46}
@@ -157,7 +160,7 @@ body.dim .hero,body.dim .nav{filter:blur(11px) saturate(.96)}
 .info-foot .when{margin:0;font-size:14px;min-height:0}
 .info-foot .when:empty::before{content:'Aucun jour choisi';color:var(--muted);font-weight:500}
 .info-foot .hint{margin-top:2px}
-.info-foot .put{width:auto;min-width:210px;max-width:none;margin:0;flex:none}
+.info-foot .put{width:auto;min-width:210px;max-width:none;margin:0;flex:none;padding:0 34px;white-space:nowrap}
 .info .mk{font:500 17px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-gold)}
 .info h2{font:700 32px/1.1 Inter,sans-serif;letter-spacing:-.02em;color:var(--dark);margin-top:30px}
 .info .pr{font-size:17px;font-weight:600;margin-top:18px}
@@ -227,10 +230,11 @@ body.dim .hero,body.dim .nav{filter:blur(11px) saturate(.96)}
 .tot b{font-size:19px;color:var(--dark)}
 
 /* ---------- phones ---------- */
-@media (max-width:819px){
+@media (max-width:819px), (max-height:519px){
   body{overflow-x:hidden;overflow-y:auto;background:radial-gradient(130% 55% at 50% 0%,#F6E5D9,transparent 70%),#EED7C9}
   html{background:#EED7C9}
-  .hero{position:relative;inset:auto;min-height:100svh;overflow:visible}
+  .hero{position:relative;inset:auto;overflow:visible;display:flex;flex-direction:column}
+  .plate.main{object-fit:cover}
   .nav{position:absolute;height:auto}
   .logo{left:20px;top:16px}
   .logo .l1{font-size:8.5px}
@@ -241,17 +245,25 @@ body.dim .hero,body.dim .nav{filter:blur(11px) saturate(.96)}
   .pill .lb{display:none}  /* sur téléphone : icône calendrier + nombre */
   .pill{padding:0 6px 0 10px}
   .pill .cnt{min-width:26px;height:26px;font-size:12px}
-  .copy{display:block;padding:92px 20px 6px}
+  .copy{display:block;padding:92px 20px 40px;position:relative;
+    background:linear-gradient(180deg,#F5EAE3 0%,var(--wall-edge,#ECD5C8) 100%)}
   .copy .h{font:400 clamp(56px,17vw,84px)/.87 Anton,Impact,sans-serif;letter-spacing:-.3px;text-transform:uppercase;color:var(--ink-2)}
   .copy .h span{display:block}
   .copy p{font-size:15.5px;line-height:1.48;max-width:300px;margin-top:14px}
   .copy .cats{position:static;transform:none;justify-content:center;margin:20px auto 0;max-width:340px}
   .copy .cats button{height:42px;line-height:42px;padding:0 18px;min-width:0;flex:1}
-  .hl,.sub,.plate.m{display:none}
-  .rack{position:relative;inset:auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 64px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 64px,#000 calc(100% - 36px),transparent 100%)}
+  .hl,.sub{display:none}  /* les pièces en miroir restent : elles complètent les rideaux sur les bords */
+  .rack{position:relative;inset:auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) calc(var(--fade,96px) * .42),#000 var(--fade,96px));mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) calc(var(--fade,96px) * .42),#000 var(--fade,96px))}
+  .hero{background:var(--wall-edge,#ECD5C8)}  /* derrière le fondu : la couleur exacte du mur à cet endroit */
+  .credit,.bag{display:none}  /* liens légaux en bas de page ; le sac devient un bouton flottant */
+  body .bag-float,body .curt,body .spots{display:block}  /* plus spécifique que la règle générale qui les cache */
   .rack::-webkit-scrollbar{display:none}
   .track{position:relative;inset:auto;overflow:hidden}
-  .cap{position:relative;width:auto;transform:none!important;left:auto!important;top:auto!important;padding:4px 20px 26px;min-height:92px}
+  .cap{position:relative;z-index:1;width:auto;transform:none!important;left:auto!important;top:auto!important;padding:10px 66px 26px;min-height:92px;
+    background:linear-gradient(180deg,#EFD6C8 0%,#F1DED3 60%,#F3E5DC 100%)}
+  .hero::after{content:"";position:absolute;left:8%;right:8%;bottom:118px;height:22px;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,250,246,.55),transparent);filter:blur(4px)}  /* reflet du sol brillant */
+  .more{display:block}
   .toast{top:52px}
   .panel{left:0;top:0;transform:scale(.955);transform-origin:50% 50%}
   .panel.on{transform:none}
@@ -273,15 +285,33 @@ body.dim .hero,body.dim .nav{filter:blur(11px) saturate(.96)}
 .links button:hover::after{transform:scaleX(1)}
 .menu-btn{display:none}
 .mmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;background:#FFFBF8;border:1px solid var(--line);border-radius:2px;box-shadow:0 18px 40px -18px rgba(70,35,25,.4);padding:6px;z-index:5}
+.mmenu a{display:block;padding:10px 14px;font-size:12.5px;color:var(--muted);text-decoration:none;border-top:1px solid var(--line)}
+.mmenu a+a{border-top:0}
 .mmenu button{display:block;width:100%;text-align:left;padding:12px 14px;font-size:13.5px;font-weight:600;color:var(--dark);border-radius:2px}
 .mmenu button:hover{background:#F8EBE5}
 /* ---------- bouton WhatsApp flottant ---------- */
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:25;display:flex;align-items:center;gap:9px;height:50px;padding:0 18px 0 14px;border-radius:2px;
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:25;display:flex;align-items:center;justify-content:center;gap:9px;width:54px;height:54px;padding:0;border-radius:50%;
   background:linear-gradient(135deg,#CB9A82,#B88068 55%,#A56E58);color:#FFF8F4;text-decoration:none;font:600 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;
   box-shadow:0 14px 28px -12px rgba(110,62,46,.65);transition:transform .2s var(--ease),box-shadow .2s}
 .wa-float:hover{transform:translateY(-2px);box-shadow:0 18px 32px -12px rgba(110,62,46,.75)}
-.wa-float svg{width:22px;height:22px;fill:currentColor}
-body.dim .wa-float{opacity:0;pointer-events:none}
+.wa-float svg{width:26px;height:26px;fill:currentColor}
+.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}  /* texte pour lecteurs d'écran */
+body.dim .wa-float,body.dim .bag-float{opacity:0;pointer-events:none}
+.bag-float,.curt,.spots{display:none}
+.spots{position:absolute;left:0;right:0;height:0;pointer-events:none;z-index:4}
+.spots i{position:absolute;top:0;transform:translateX(-50%);border-radius:2px 2px 4px 4px;
+  background:linear-gradient(90deg,#E2CABE 0%,#FBF2EC 42%,#F3E4DC 60%,#D8BFB2 100%);box-shadow:0 2px 5px rgba(110,62,46,.16)}
+.spots i::before{content:"";position:absolute;left:50%;top:-6px;width:40%;height:6px;transform:translateX(-50%);background:#CDB3A6;border-radius:1px}
+.spots i::after{content:"";position:absolute;left:50%;top:calc(100% - 2px);width:var(--glow-w,120px);height:var(--glow-h,150px);transform:translateX(-50%);
+  background:radial-gradient(50% 60% at 50% 0%,rgba(255,252,246,.9) 0%,rgba(255,247,238,.45) 22%,rgba(255,245,236,.12) 55%,transparent 80%);mix-blend-mode:screen}
+.spots i b{display:none}
+.bag-float{position:fixed;left:12px;bottom:10px;z-index:25;width:74px;padding:0;background:none;filter:drop-shadow(0 10px 14px rgba(110,62,46,.35));transition:transform .2s var(--ease)}
+.bag-float img{display:block;width:100%;height:auto}
+.bag-float:active{transform:scale(.94)}
+.bag-float .cnt{position:absolute;top:-4px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#CB9A82,#B88068 55%,#A56E58);color:#FFF8F4;font:600 12px/1 Inter,sans-serif;box-shadow:0 2px 6px rgba(96,52,38,.25)}
+.curt{position:absolute;top:0;bottom:0;z-index:3;pointer-events:none;background-repeat:no-repeat}
+.curt.l{left:0}.curt.r{right:0}
 /* ---------- fiche robe : conditions, accessoires, consentement ---------- */
 .cond-link{display:block;margin-top:10px;font-size:12px;font-weight:600;color:#8E5B46;text-align:left}
 .cond-link:hover{text-decoration:underline}
@@ -323,6 +353,7 @@ body.dim .wa-float{opacity:0;pointer-events:none}
 .map iframe{width:100%;height:100%;border:0;display:block}
 .ip-cta{margin-top:20px;font-size:13px;font-weight:600;color:#8E5B46}
 .ip-cta:hover{text-decoration:underline}
+.ipanel .legal a{color:var(--muted)}
 .cond{margin-top:18px}
 .cond div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
 .cond div:last-child{border-bottom:1px solid var(--line)}
@@ -350,7 +381,7 @@ body.dim .wa-float{opacity:0;pointer-events:none}
 .row .wa-l:hover{text-decoration:underline}
 .th.rdv{display:grid;place-items:center;color:#B88068}
 .th.rdv svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4}
-@media (max-width:819px){
+@media (max-width:819px), (max-height:519px){
   .navr{right:14px;top:16px;gap:8px}
   .links{display:none}
   .menu-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:2px;color:#8E5B46;background:rgba(255,248,244,.62);box-shadow:inset 0 0 0 1px rgba(184,128,104,.6)}
@@ -369,6 +400,43 @@ body.dim .wa-float{opacity:0;pointer-events:none}
   .eform{grid-template-columns:1fr}
   .ipanel .info-foot{padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
 }
+
+/* ---------- suite de page (téléphone) ---------- */
+.more{padding:6px 0 96px;background:linear-gradient(180deg,#F3E5DC,#F6ECE6 120px)}
+.m-sec{padding:26px 0 8px}
+.m-sec>h2,.m-h h2{font:500 30px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--ink-2);padding:0 20px}
+.m-h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-right:20px;flex-wrap:wrap}
+.m-h{padding-left:20px}
+.m-h h2{white-space:nowrap;font-size:clamp(24px,7.4vw,30px);padding-left:0}
+.m-h h2{padding-right:0}
+.m-tabs{display:flex;gap:6px}
+.m-tabs button{height:30px;padding:0 10px;border-radius:2px;font:600 10.5px/30px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8E5B46;box-shadow:inset 0 0 0 1px rgba(184,128,104,.5)}
+.m-tabs button.act{background:linear-gradient(135deg,#CB9A82,#B88068 55%,#A56E58);color:#FFF8F4;box-shadow:none}
+.m-sub{font-size:13px;color:var(--muted);padding:6px 20px 0}
+.m-cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:14px 20px 12px;scrollbar-width:none}
+.m-cards::-webkit-scrollbar{display:none}
+.m-card{flex:none;width:min(64vw,250px);scroll-snap-align:start;text-align:left;background:#FFFBF8;border-radius:2px;overflow:hidden;
+  box-shadow:0 1px 0 var(--line),0 14px 26px -20px rgba(70,35,25,.5)}
+.m-card .im{display:block;aspect-ratio:3/4;background:#EEE0D4 center 18%/cover no-repeat}
+.m-card .tx{display:block;padding:10px 12px 12px}
+.m-card .n{display:block;font-size:14.5px;font-weight:700;color:var(--dark);letter-spacing:-.01em}
+.m-card .p{display:flex;justify-content:space-between;align-items:center;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.m-card .p b{color:#8E5B46;font-weight:600}
+.m-steps{list-style:none;padding:8px 20px 0;display:grid;gap:10px}
+.m-steps li{display:flex;gap:14px;align-items:flex-start;background:#FFFBF8;border:1px solid var(--line);border-radius:2px;padding:14px 14px}
+.m-steps b{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:2px;background:linear-gradient(135deg,#CB9A82,#B88068 55%,#A56E58);color:#FFF8F4;font-size:13px}
+.m-steps strong{display:block;font-size:14px;color:var(--dark)}
+.m-steps span{display:block;font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:2px}
+.m-cta{display:block;width:calc(100% - 40px);margin:16px 20px 0;height:50px;border-radius:2px;background:var(--dark);color:#FBF1EC;font:700 12px/50px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.m-contact .m-box{margin:12px 20px 0;background:#FFFBF8;border:1px solid var(--line);border-radius:2px;padding:16px}
+.m-contact .k{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.m-contact .v{font-size:14px;line-height:1.5;color:var(--dark);margin:4px 0 12px}
+.m-contact .v table{border-collapse:collapse}.m-contact .v td{padding:1px 14px 1px 0;font-size:13.5px}.m-contact .v td+td{color:var(--muted)}
+.m-acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.m-acts .btn2{padding:0 6px}
+.m-more{display:block;margin-top:12px;font-size:13px;font-weight:600;color:#8E5B46}
+.m-foot{padding:26px 20px 0;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+.m-foot a,.m-foot button{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
@@ -389,9 +457,13 @@ body.dim .wa-float{opacity:0;pointer-events:none}
       <button type="button" data-open="essayage">Rendez-vous d'essayage</button>
       <button type="button" data-open="contact">Contact &amp; adresse</button>
       <button type="button" data-open="conditions">Conditions de location</button>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Confidentialité</a>
     </div>
   </div>
 </header>
+<div class="credit"><span>Madame Bourguiba · Mégrine, Tunis</span><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><button type="button" data-open="conditions">Conditions</button></div>
+<button class="bag-float" type="button" aria-label="Ouvrir mes réservations"><img src="robes/sac-icone.webp" alt=""><span class="cnt">0</span></button>
 <a class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Écrire à la boutique sur WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.3-.2Z"/></svg>
   <span>WhatsApp</span>
@@ -402,6 +474,7 @@ body.dim .wa-float{opacity:0;pointer-events:none}
     <div class="h"><span>Louez-la.</span><span>Brillez.</span></div>
   </div>
   <div class="rack">
+    <div class="curt l" aria-hidden="true"></div><div class="curt r" aria-hidden="true"></div>
     <div class="track">
       <div class="stage">
         <img class="plate m ml" alt="" aria-hidden="true">
@@ -413,7 +486,6 @@ body.dim .wa-float{opacity:0;pointer-events:none}
         <div class="hits"></div>
         <button class="sticker" type="button" tabindex="-1">Voir cette pièce</button>
         <button class="bag" type="button" aria-label="Ouvrir mes réservations"><img alt=""><span class="badge">0</span></button>
-        <div class="credit"><span>Madame Bourguiba · Mégrine, Tunis</span><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><button type="button" data-open="conditions">Conditions</button></div>
       </div>
     </div>
   </div>
@@ -422,7 +494,36 @@ body.dim .wa-float{opacity:0;pointer-events:none}
     <div class="l2">Survolez pour parcourir. Cliquez pour la voir portée.</div>
     <div class="toast" role="status"></div>
   </div>
+  <div class="spots" aria-hidden="true"><i></i><i></i><i></i></div>
 </main>
+
+<section class="more" aria-label="Découvrir la boutique">
+  <div class="m-sec">
+    <div class="m-h"><h2 class="m-title">Robes de mariée</h2>
+      <div class="m-tabs"><button type="button" data-cat="mariage">Mariage</button><button type="button" data-cat="outiya">Outiya</button></div></div>
+    <p class="m-sub">Touchez une robe pour voir ses photos et réserver votre jour.</p>
+    <div class="m-cards"></div>
+  </div>
+  <div class="m-sec">
+    <h2>Comment ça marche</h2>
+    <ol class="m-steps">
+      <li><b>1</b><div><strong>Choisissez votre robe</strong><span>Parcourez le portant ou les photos portées.</span></div></li>
+      <li><b>2</b><div><strong>Réservez votre jour</strong><span>Le calendrier montre les jours libres. La boutique vous rappelle pour confirmer.</span></div></li>
+      <li><b>3</b><div><strong>Essayez en boutique</strong><span>Prenez rendez-vous pour essayer jusqu'à 3 robes.</span></div></li>
+    </ol>
+    <button type="button" class="m-cta" data-open="essayage">Prendre rendez-vous d'essayage</button>
+  </div>
+  <div class="m-sec m-contact">
+    <h2>Nous trouver</h2>
+    <div class="m-box">
+      <div class="k">Adresse</div><div class="v m-addr"></div>
+      <div class="k">Horaires</div><div class="v m-hours"></div>
+      <div class="m-acts"><a class="btn2 solid m-wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn2 m-tel">Appeler</a><a class="btn2 m-ig" target="_blank" rel="noopener">Instagram</a></div>
+      <button type="button" class="m-more" data-open="contact">Plan et itinéraire →</button>
+    </div>
+  </div>
+  <footer class="m-foot"><span class="m-name"></span><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><button type="button" data-open="conditions">Conditions</button></footer>
+</section>
 
 <div class="scrim"></div>
 
@@ -495,6 +596,7 @@ body.dim .wa-float{opacity:0;pointer-events:none}
     </div>
     <div class="map"><iframe class="c-map" title="Plan d'accès à la boutique" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <button type="button" class="ip-cta" data-open="essayage">Prendre rendez-vous d'essayage →</button>
+    <p class="small legal"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <button type="button" class="lnk" data-open="conditions">Conditions de location</button></p>
   </div>
 </div>
 
@@ -616,6 +718,7 @@ const IDLE = [CATS[CAT].idle, NOHOVER ? 'Touchez pour parcourir. Touchez encore 
 // ---------- elements ----------
 const stage = $('.stage'), hero = $('.hero'), rack = $('.rack'), track = $('.track');
 const dressBox = $('.dresses'), hitBox = $('.hits'), sticker = $('.sticker'), bagBtn = $('.bag'), badge = $('.badge');
+const bagF = $('.bag-float'), bagFCnt = $('.bag-float .cnt');
 const pill = $('.pill'), pillCnt = $('.pill .cnt'), cap = $('.cap'), l1 = $('.cap .l1'), l2 = $('.cap .l2'), toast = $('.toast');
 const scrim = $('.scrim'), pdp = $('.pdp'), bagp = $('.bagp');
 document.querySelectorAll('.plate').forEach(i => i.src = U.plate);
@@ -719,12 +822,13 @@ function paintCats() {
 function setCat(key) {
   if (key === CAT) return;
   setHover(-1);
-  CAT = key; IDLE[0] = CATS[key].idle; paintCats();
+  CAT = key; IDLE[0] = CATS[key].idle; paintCats(); paintMore();
   // les robes qui apparaissent se placent sans glisser, puis apparaissent en fondu
   dresses.forEach(d => d && d.classList.add('notr'));
   place();
   dresses.forEach(d => d && d.offsetWidth);
   requestAnimationFrame(() => dresses.forEach(d => d && d.classList.remove('notr')));
+  scrollToDresses(true);
   setCap(...IDLE);
 }
 paintCats();
@@ -754,25 +858,40 @@ function setHover(i) {
   sticker.classList.add('show');
   setCap(`${D[i][0]} · ${eur(D[i][1])}`, `${D[i][2]} / XS – XL · location à la journée`);
 }
-let lastPT = 'mouse';
+let lastPT = 'mouse', armed = -1;   // armed = robe déjà tournée par un premier toucher
+const kbFocus = el => { try { return el.matches(':focus-visible'); } catch (e) { return lastPT === 'keyboard'; } };
+addEventListener('keydown', () => { lastPT = 'keyboard'; }, true);
 hits.forEach((b, i) => {
   b.addEventListener('pointerdown', e => lastPT = e.pointerType);
   b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setHover(i); });
-  b.addEventListener('focus', () => setHover(i));
+  // au clavier seulement : sur téléphone, le toucher donne aussi le focus et ouvrait la fiche au 1er toucher
+  b.addEventListener('focus', () => { if (kbFocus(b)) setHover(i); });
   b.addEventListener('click', e => {
     const pt = e.pointerType || (e.detail ? lastPT : 'mouse');
-    if ((pt === 'touch' || pt === 'pen') && cur !== i) { setHover(i); return; }
+    if (pt === 'touch' || pt === 'pen') {
+      if (armed !== i || cur !== i) { armed = i; setHover(i); return; }   // 1er toucher : la robe tourne
+      armed = -1;                                                          // 2e toucher : on ouvre
+    }
     openPdp(i);
   });
 });
 hitBox.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setHover(-1); });
+// téléphone : toucher ailleurs que sur une robe la remet de côté
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || cur < 0) return;
+  if (e.target.closest('.hit, .sticker, .panel, .navr, .cats, .wa-float')) return;
+  armed = -1; setHover(-1);
+});
 sticker.addEventListener('click', () => { if (cur >= 0) openPdp(cur); });
 
 // ---------- layout ----------
-let u = 1, mobile = false;
+let u = 1, mobile = false, wasMobile = false, lastU = 0;
+const MX0 = 200, MX1 = 1460, MY0 = 262, MY1 = 888;   // zone de la scène montrée sur téléphone : le portant, rideaux redessinés sur les bords
+const CURT_W = 56, CURT_X = 1.7;                     // largeur du rideau dans la photo, et son étirement sur téléphone
+let mY0 = MY0;                                         // haut réellement montré (plus haut si l'écran est grand)
 function layout() {
   const W = innerWidth, H = innerHeight;
-  mobile = W < 820;
+  mobile = W < 820 || H < 520;               // téléphone, ou téléphone couché
   // les boutons de catégorie : dans la scène sur ordinateur, sous le texte sur téléphone
   const catHome = mobile ? $('.copy') : stage;
   if (catBox.parentNode !== catHome) catHome.append(catBox);
@@ -786,21 +905,65 @@ function layout() {
     root.style.setProperty('--n', n);
     root.style.setProperty('--nx', Math.max(ox, 0) + 'px');
     cap.style.left = (ox + 839 * u) + 'px';
-    cap.style.top = Math.min(oy + 800 * u, H - 96 * u) + 'px';
+    cap.style.top = Math.min(oy + 845 * u, H - 54 * u) + 'px';
     cap.style.transform = `translate(-50%,0) scale(${u})`;
   } else {
-    const h0 = Math.min(H * .64, 560);
-    u = Math.max(h0 / 684, W / 1148);
-    rack.style.height = 684 * u + 'px';
-    track.style.width = 1440 * u + 'px'; track.style.height = 684 * u + 'px';
-    stage.style.transform = `translate(0,${-200 * u}px) scale(${u})`;
+    // toute la pièce tient dans la largeur, du rideau gauche au rideau droit
+    const CW = document.documentElement.clientWidth || W;   // sans la barre de défilement (tablette)
+    u = CW / (MX1 - MX0);
+    // on remplit la hauteur disponible en montrant plus de mur au-dessus (jusqu'aux spots du plafond)
+    const avail = H - $('.copy').offsetHeight - 110;
+    const hPx = Math.max((MY1 - MY0) * u, Math.min(avail, MY1 * u));
+    mY0 = Math.max(0, MY1 - hPx / u);
+    // fondu du haut : jamais plus bas que le haut des cintres (y ≈ 272 dans la scène)
+    const fade = Math.max(0, Math.min(96, (272 - mY0) * u));
+    rack.style.setProperty('--fade', fade + 'px');
+    const t = Math.min((mY0 + fade / u) / 270, 1), mix = (a, b) => Math.round(a + (b - a) * t);
+    hero.style.setProperty('--wall-edge', `rgb(${mix(223, 236)},${mix(196, 214)},${mix(180, 201)})`);
+    rack.style.height = hPx + 'px';
+    track.style.width = CW + 'px'; track.style.height = hPx + 'px';
+    stage.style.transform = `translate(${-MX0 * u}px,${-mY0 * u}px) scale(${u})`;
+    // rideaux : les bords de la photo de la pièce, un peu élargis, posés sur les deux côtés
+    const kx = u * CURT_X;
+    document.querySelectorAll('.curt').forEach(c => Object.assign(c.style, {
+      width: CURT_W * kx + 'px', backgroundImage: `url("${U.plate}")`,
+      backgroundSize: `${1440 * kx}px ${900 * u}px`,
+      backgroundPosition: `${c.classList.contains('r') ? 'right' : 'left'} 0px top ${-mY0 * u}px`
+    }));
+    // spots du plafond (photo : x 481, 778, 1045) posés en haut de la pièce
+    const sp = $('.spots'), lw = Math.max(9, 24 * u), lh = Math.max(16, 44 * u);
+    // au plafond s'il est visible ; sinon juste au-dessus de la pièce (jamais sur les cintres)
+    sp.style.top = Math.max(rack.offsetTop - lh - 4, rack.offsetTop + Math.min(2, -mY0 * u)) + 'px';
+    sp.style.setProperty('--glow-w', Math.max(70, 230 * u) + 'px'); sp.style.setProperty('--glow-h', Math.max(90, 300 * u) + 'px');
+    [481, 778, 1045].forEach((x, k) => Object.assign(sp.children[k].style, { left: (x - MX0) * u + 'px', width: lw + 'px', height: lh + 'px' }));
     cap.style.transform = '';
   }
+  if (!mobile) {                                   // liens légaux du bas : seulement s'ils ne touchent rien
+    const cr = $('.credit'); cr.style.visibility = 'hidden'; cr.style.display = '';
+    const c = cr.getBoundingClientRect(), hit = el => { const b = el.getBoundingClientRect(); return c.left < b.right && b.left < c.right && c.top < b.bottom && b.top < c.bottom; };
+    cr.style.visibility = (hit($('.bag')) || hit($('.cap .l2')) || hit($('.wa-float'))) ? 'hidden' : '';
+  }
   if (pdp.classList.contains('on') && pdpI >= 0) sizePhoto();
+  if (mobile && (!wasMobile || Math.abs(u - lastU) > .01)) requestAnimationFrame(() => scrollToDresses(false));
+  wasMobile = mobile; lastU = u;
+}
+// téléphone : le portant s'ouvre sur les robes (pas sur le rideau)
+function scrollToDresses(smooth) {
+  if (!mobile) return;
+  const vis = ORDER.filter(i => !bagged.has(i) && inCat(i));
+  if (!vis.length) return;
+  // contour réel des robes (traînes comprises), en px de scène
+  const tr = track.getBoundingClientRect();
+  const boxes = vis.map(i => dresses[i].querySelector('.side').getBoundingClientRect());
+  const first = (Math.min(...boxes.map(r => r.left)) - tr.left) / u, end = (Math.max(...boxes.map(r => r.right)) - tr.left) / u;
+  if (!isFinite(first) || !isFinite(end)) return;
+  const view = rack.clientWidth / u;                 // largeur visible, en px de scène
+  // groupe plus étroit que l'écran : on le centre ; sinon on commence à la première robe
+  const x = (end - first) < view ? (first + end) / 2 - view / 2 : first - 8;
+  rack.scrollTo({ left: Math.max(0, x * u), behavior: smooth && !RM ? 'smooth' : 'auto' });
 }
 addEventListener('resize', layout);
 layout();
-if (mobile) rack.scrollLeft = 292 * u;
 
 // ---------- product window ----------
 const SIZES = ['XS','S','M','L','XL'];
@@ -1013,11 +1176,11 @@ $('.put', pdp).addEventListener('click', async () => {
 });
 function updateCounts() {
   const n = mine().filter(r => r.end_date >= DT.today()).length + mineR().filter(r => r.day >= DT.today()).length;
-  badge.textContent = pillCnt.textContent = n;
+  badge.textContent = pillCnt.textContent = bagFCnt.textContent = n;
 }
 function landed(i) {
   if (!RM) {
-    bagBtn.animate([
+    (mobile ? bagF : bagBtn).animate([
       { transform: 'translateY(0) scale(1,1)' },
       { transform: 'translateY(4px) scale(1.05,.95)', offset: .35 },
       { transform: 'translateY(-2px) scale(.98,1.02)', offset: .7 },
@@ -1035,7 +1198,7 @@ function landed(i) {
   setTimeout(() => d.classList.remove('gone'), 500);
   place();
   updateCounts();
-  if (!RM) badge.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 380, easing: EASE });
+  if (!RM) [badge, pillCnt, bagFCnt].forEach(el => el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 380, easing: EASE }));
   showToast(`Demande envoyée pour ${D[i][0]}.`);
 }
 function fly(i) {
@@ -1043,9 +1206,13 @@ function fly(i) {
   if (RM) { landed(i); return; }
   setHover(i);
   sticker.classList.remove('show');
-  if (mobile) rack.scrollTo({ left: 0, behavior: 'smooth' });
   const d = dresses[i];
-  const dx = 186 - cx[i], dy = 712 - HOOK_Y - FH[i] * K[i] * .16 * .55;
+  let tx = 186, ty = 712 - FH[i] * K[i] * .16 * .55;          // embouchure du sac
+  if (mobile) {                                              // téléphone : vers le coin bas-gauche, côté sac flottant
+    tx = MX0 + 34 / u;
+    ty = mY0 + (rack.clientHeight - 30) / u;
+  }
+  const dx = tx - cx[i], dy = ty - HOOK_Y;
   const a = d.animate([
     { transform: 'translate(0,0) scale(1)' },
     { transform: `translate(${.06 * dx}px,-34px) scale(.92)`, offset: .2 },
@@ -1136,6 +1303,7 @@ function openBag() {
   openOverlay(bagp);
 }
 bagBtn.addEventListener('click', openBag);
+bagF.addEventListener('click', openBag);
 pill.addEventListener('click', openBag);
 
 
@@ -1182,6 +1350,33 @@ function fillContact() {
   const map = $('.c-map', p), src = `https://www.google.com/maps?q=${encodeURIComponent(BQ.carte || BQ.adresse || '')}&output=embed`;
   if (map.getAttribute('src') !== src) map.setAttribute('src', src);
 }
+
+// ---------- suite de page (téléphone) : robes en cartes + contact ----------
+function paintMore() {
+  const box = $('.m-cards'); if (!box) return;
+  $('.m-title').textContent = CAT === 'outiya' ? 'Nos outiya' : 'Robes de mariée';
+  document.querySelectorAll('.m-tabs button').forEach(b => b.classList.toggle('act', b.dataset.cat === CAT));
+  box.innerHTML = ORDER.filter(i => inCat(i) && own(i)).map(i => {
+    const o = own(i), ph = o.photos[0] || o.src;
+    return `<button type="button" class="m-card" data-i="${i}"><span class="im" style="background-image:url('${ph}')"></span>
+      <span class="tx"><span class="n">${esc(D[i][0])}</span><span class="p">${esc(D[i][2])}<b>${eur(D[i][1])}</b></span></span></button>`;
+  }).join('');
+  box.scrollLeft = 0;
+}
+$('.m-cards').addEventListener('click', e => { const c = e.target.closest('.m-card'); if (c) openPdp(+c.dataset.i); });
+document.querySelectorAll('.m-tabs button').forEach(b => b.addEventListener('click', () => setCat(b.dataset.cat)));
+(() => {
+  const m = $('.more');
+  $('.m-addr', m).innerHTML = `${esc(BQ.adresse)}<br>${esc(BQ.ville)}`;
+  $('.m-hours', m).innerHTML = '<table>' + (BQ.horaires || []).map(([d, h]) => `<tr><td>${esc(d)}</td><td>${esc(h)}</td></tr>`).join('') + '</table>';
+  $('.m-wa', m).href = waLink('Bonjour Madame Bourguiba, je souhaite des informations.');
+  const tel = (BQ.telephones || [])[0];
+  if (tel) $('.m-tel', m).href = `tel:+216${tel.replace(/\D/g, '')}`; else $('.m-tel', m).hidden = true;
+  $('.m-ig', m).href = `https://www.instagram.com/${BQ.instagram}/`;
+  $('.m-name', m).textContent = `© ${BQ.nom || ''} · ${BQ.ville || ''}`;
+})();
+paintMore();
+
 // liens directs : index.html#contact, #conditions, #essayage
 function openFromHash() { const k = location.hash.slice(1); if (PANELS[k]) setTimeout(() => openPanel(k), 400); }
 addEventListener('hashchange', openFromHash); openFromHash();
